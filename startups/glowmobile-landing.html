@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GlowMobile - Premium IV drips, injectables, lashes, brows & facials delivered to your Miami home. Medical-grade esthetics, zero commute.">
+    <meta name="theme-color" content="#8B6B7A">
+    <title>GlowMobile | Luxury Esthetics Delivered to Your Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #2C1B23;
+            --primary-purple: #6B4E6F;
+            --accent-rose: #D4A5A5;
+            --accent-blush: #F5E8E5;
+            --accent-teal: #3D7B8E;
+            --text-dark: #1A1A1A;
+            --text-light: #5C5C5C;
+            --bg-light: #FAFAF8;
+            --bg-white: #FFFFFF;
+            --border-light: #E8E8E8;
+            --gold: #C9A961;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        h1 { font-size: 4rem; line-height: 1.1; }
+        h2 { font-size: 2.8rem; line-height: 1.2; }
+        h3 { font-size: 1.8rem; }
+        h4 { font-size: 1.3rem; }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1.5rem 0;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-rose);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-rose);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--accent-teal) 100%);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 20px rgba(107, 78, 111, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(107, 78, 111, 0.35);
+        }
+
+        .cta-button-white {
+            background: var(--bg-white);
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .cta-button-white:hover {
+            background: var(--accent-blush);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--accent-blush) 0%, rgba(245, 232, 229, 0.5) 100%);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 165, 165, 0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(61, 123, 142, 0.08) 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, var(--accent-rose) 0%, var(--accent-teal) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        /* Trust Signals */
+        .trust-section {
+            background: var(--bg-white);
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .trust-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .trust-item {
+            padding: 1.5rem;
+        }
+
+        .trust-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-rose);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .trust-label {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Why Mobile Section */
+        .why-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .why-content h2 {
+            color: var(--primary-dark);
+            margin-bottom: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .benefit-item:last-child {
+            border-bottom: none;
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-rose) 0%, var(--accent-blush) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-text h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-text p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .why-image {
+            height: 500px;
+            background: linear-gradient(135deg, var(--accent-teal) 0%, var(--primary-purple) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: linear-gradient(135deg, var(--accent-blush) 0%, rgba(245, 232, 229, 0.3) 100%);
+            padding: 6rem 2rem;
+        }
+
+        .services-header {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .services-header h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .services-header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(107, 78, 111, 0.15);
+            border-color: var(--accent-rose);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+
+        /* How It Works Section */
+        .how-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .how-section h2 {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 4rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--accent-teal) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .step h4 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Carousel */
+        .carousel-section {
+            background: var(--bg-white);
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .carousel-header {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .carousel-header h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .carousel-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .carousel-wrapper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            overflow: hidden;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, var(--accent-blush) 0%, rgba(245, 232, 229, 0.5) 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-light);
+            opacity: 0.4;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card.active {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-card.next {
+            opacity: 0.4;
+            transform: scale(0.9);
+        }
+
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .before-after-image {
+            height: 250px;
+            background: linear-gradient(135deg, #D4A5A5 0%, #C9A961 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+        }
+
+        .before-after-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-text p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent-rose);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: linear-gradient(135deg, var(--accent-blush) 0%, rgba(245, 232, 229, 0.3) 100%);
+            padding: 6rem 2rem;
+        }
+
+        .pricing-header {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .pricing-header h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--border-light);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-rose);
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(212, 165, 165, 0.2);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent-rose) 0%, var(--gold) 100%);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--accent-rose);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .price-period {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin-bottom: 2.5rem;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 2rem 0;
+        }
+
+        .pricing-features li {
+            list-style: none;
+            padding: 0.7rem 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            display: flex;
+            gap: 0.7rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent-rose);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .pricing-card .cta-button {
+            width: 100%;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 4rem;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-rose);
+            box-shadow: 0 5px 20px rgba(212, 165, 165, 0.15);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--bg-white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-dark);
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-question {
+            background: var(--accent-blush);
+            color: var(--primary-dark);
+        }
+
+        .faq-question:hover {
+            background: var(--accent-blush);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: var(--accent-rose);
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        .faq-answer p {
+            margin-bottom: 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-purple) 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 165, 165, 0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .final-cta::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(61, 123, 142, 0.1) 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .final-cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .final-cta p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .final-cta .cta-button {
+            background: white;
+            color: var(--primary-purple);
+            font-weight: 700;
+            padding: 1.1rem 3rem;
+            font-size: 1rem;
+        }
+
+        .final-cta .cta-button:hover {
+            background: var(--accent-blush);
+            color: var(--primary-purple);
+        }
+
+        /* Social Feed */
+        .social-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .social-section h2 {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 4rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .social-post {
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .social-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .social-image {
+            height: 300px;
+            background: linear-gradient(135deg, var(--accent-rose) 0%, var(--accent-teal) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-platform {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .social-content {
+            padding: 1.5rem;
+        }
+
+        .social-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .social-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .social-meta span {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-rose);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 165, 165, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-rose);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-rose);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-blush);
+        }
+
+        .modal-header {
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-rose);
+            box-shadow: 0 0 0 3px rgba(212, 165, 165, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal .cta-button {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.4rem; }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero-container,
+            .why-section {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image,
+            .why-image {
+                height: 350px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .cta-button {
+                width: 100%;
+            }
+
+            .carousel-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-card {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            .testimonial-card:not(.active) {
+                display: none;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .trust-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+
+            nav {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+                margin-top: 70px;
+            }
+
+            header {
+                padding: 1rem 0;
+            }
+
+            .why-section,
+            .services-section,
+            .how-section,
+            .carousel-section,
+            .pricing-section,
+            .faq-section,
+            .social-section {
+                padding: 3rem 1rem;
+            }
+
+            .final-cta {
+                padding: 3rem 1rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <div class="logo">GLOW<span>MOBILE</span></div>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><button class="cta-button" onclick="openBookingModal()">Book Now</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Luxury Glow, Delivered to Your Door</h1>
+                <p>Premium IV drips, injectables, lashes, brows & facials—no commute, no clinic waitlists. Your Miami home, your wellness sanctuary.</p>
+                <div class="hero-buttons">
+                    <button class="cta-button" onclick="openBookingModal()">Book Your Glow</button>
+                    <button class="cta-button cta-button-white" onclick="document.getElementById('services').scrollIntoView()">Explore Services</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">💅✨</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Signals -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <div class="trust-item">
+                <div class="trust-number">3,000+</div>
+                <div class="trust-label">Happy Clients Transformed</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-number">4.9★</div>
+                <div class="trust-label">Average Client Rating</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-number">100%</div>
+                <div class="trust-label">Board-Certified Providers</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-number">48hrs</div>
+                <div class="trust-label">Response Time Guarantee</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Mobile Esthetics -->
+    <section class="why-section">
+        <div class="why-content">
+            <h2>Why Choose Mobile Esthetics?</h2>
+            <div class="benefit-item">
+                <div class="benefit-icon">⏱️</div>
+                <div class="benefit-text">
+                    <h4>Zero Commute, Maximum Time</h4>
+                    <p>Treatments while you work, relax, or prep for that Miami night out. Your schedule, not ours.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🧬</div>
+                <div class="benefit-text">
+                    <h4>Medical-Grade Equipment</h4>
+                    <p>Same tech as luxury clinics—IV therapy equipment, medical injectables, professional-grade skincare.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🏠</div>
+                <div class="benefit-text">
+                    <h4>Privacy & Comfort</h4>
+                    <p>One-on-one pampering in your space. No waiting rooms, no judgmental glances—just pure relaxation.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">💰</div>
+                <div class="benefit-text">
+                    <h4>No Clinic Markup</h4>
+                    <p>Direct pricing. We skip the clinic overhead—you get luxury pricing that makes sense for regular clients.</p>
+                </div>
+            </div>
+        </div>
+        <div class="why-image">
+            <div>🏥</div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="services-header">
+            <h2>Our Signature Services</h2>
+            <p>Curated treatments designed to transform and boost confidence. Each service uses medical-grade protocols.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💉</div>
+                <h3>IV Therapy</h3>
+                <p>Customized hydration, energy, glow & recovery drips. Biotin for hair/nails, Vitamin C for radiance, Myers cocktail for immunity.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Injectables</h3>
+                <p>Expert Botox, dermal fillers & lip enhancements by certified practitioners. Natural results, refined beauty.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👁️</div>
+                <h3>Lash & Brow</h3>
+                <p>Lash lifts, extensions & tinting. Brow microblading & shaping. Frame your face like a pro.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💆</div>
+                <h3>Facials</h3>
+                <p>Hydrafacial, chemical peels, microneedling & luxury facials. Glowing skin in 30 mins.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🫀</div>
+                <h3>Wellness Coaching</h3>
+                <p>Nutrition, sleep & stress management consultations paired with your treatments for lasting results.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💅</div>
+                <h3>Nail & Spa</h3>
+                <p>Luxury manicures, pedicures & spa services. Relaxation + results in your home.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how">
+        <h2>How It Works</h2>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Book Your Slot</h4>
+                <p>Select your service, date & time. Flexible scheduling—morning, noon or evening. Same-day bookings available.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Personalized Consultation</h4>
+                <p>Our expert calls to understand your goals, skin type, allergies & preferences. Custom-tailored treatment plan.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>We Come to You</h4>
+                <p>Licensed provider arrives on time with all equipment sterilized & ready. Fully mobile med-spa experience.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Glow Unlocked</h4>
+                <p>Relax as we work. Aftercare instructions provided. Follow-up touchbase & booking your next appointment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Testimonial Carousel -->
+    <section class="carousel-section">
+        <div class="carousel-header">
+            <h2>Real Results from Real Clients</h2>
+            <p>See transformations from Brickell, Coral Gables & surrounding Miami communities.</p>
+        </div>
+        <div class="carousel-container">
+            <div class="carousel-wrapper" id="carousel">
+                <div class="testimonial-card active">
+                    <div class="before-after">
+                        <div class="before-after-image">
+                            <span class="before-after-label">Before</span>
+                            😐
+                        </div>
+                        <div class="before-after-image" style="background: linear-gradient(135deg, #3D7B8E 0%, #6B4E6F 100%);">
+                            <span class="before-after-label">After</span>
+                            😍
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        <p>"I was so tired of brow appointments across town. GlowMobile changed my life. My microblading looks perfect and I didn't leave my home. Perfect for my wedding prep!"</p>
+                    </div>
+                    <div class="testimonial-author">— Maria, Coral Gables</div>
+                </div>
+
+                <div class="testimonial-card next">
+                    <div class="before-after">
+                        <div class="before-after-image">
+                            <span class="before-after-label">Before</span>
+                            😴
+                        </div>
+                        <div class="before-after-image" style="background: linear-gradient(135deg, #C9A961 0%, #D4A5A5 100%);">
+                            <span class="before-after-label">After</span>
+                            ✨
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        <p>"IV therapy at home the day before my event—best decision! I felt hydrated, glowing & energized. The provider was so professional & friendly."</p>
+                    </div>
+                    <div class="testimonial-author">— Jessica, Brickell</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="before-after">
+                        <div class="before-after-image">
+                            <span class="before-after-label">Before</span>
+                            🙃
+                        </div>
+                        <div class="before-after-image" style="background: linear-gradient(135deg, #6B4E6F 0%, #3D7B8E 100%);">
+                            <span class="before-after-label">After</span>
+                            💃
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        <p>"The confidence boost from my lash extensions is unreal! And doing it at home meant I could rock them immediately without awkward first day vibes."</p>
+                    </div>
+                    <div class="testimonial-author">— Sophia, Wynwood</div>
+                </div>
+            </div>
+            <div class="carousel-controls" id="carouselControls">
+                <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+                <div class="carousel-dot" onclick="goToSlide(1)"></div>
+                <div class="carousel-dot" onclick="goToSlide(2)"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="pricing-header">
+            <h2>Transparent Pricing</h2>
+            <p>Premium quality, no clinic markup. Pay for service, not location.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter Glow</h3>
+                <p class="price">$150</p>
+                <p class="price-period">per service</p>
+                <ul class="pricing-features">
+                    <li>Lash tint or brow shape</li>
+                    <li>Express facial (15 min)</li>
+                    <li>Nail polish change</li>
+                </ul>
+                <button class="cta-button" onclick="openBookingModal()">Book Now</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-badge">MOST POPULAR</div>
+                <h3>Glow Up Bundle</h3>
+                <p class="price">$350</p>
+                <p class="price-period">per session</p>
+                <ul class="pricing-features">
+                    <li>IV hydration drip (30 min)</li>
+                    <li>Luxury facial (30 min)</li>
+                    <li>Brow or lash service (15 min)</li>
+                    <li>Aftercare kit included</li>
+                </ul>
+                <button class="cta-button" onclick="openBookingModal()">Book Now</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Full Transformation</h3>
+                <p class="price">$650</p>
+                <p class="price-period">per session</p>
+                <ul class="pricing-features">
+                    <li>IV vitamin drip (45 min)</li>
+                    <li>Facial + microneedling (45 min)</li>
+                    <li>Injectables consultation</li>
+                    <li>Lash extensions or lifts</li>
+                </ul>
+                <button class="cta-button" onclick="openBookingModal()">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is GlowMobile sterile and safe?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>100%. All providers are licensed estheticians and nurse injectors with medical training. Equipment is hospital-grade sterilized, single-use supplies throughout. We follow all Miami-Dade health board regulations. Your safety is our first priority.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do I need to prep my home?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Nope! Our team can work in any comfortable space—bedroom, living room, bathroom. We just need a clean, flat surface and basic access to water. That's it. We're used to real homes, not Instagram-perfect spaces.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I book same-day appointments?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! We offer same-day bookings based on provider availability, especially for IV drips and facials. Injectables require a 24-hour notice for consultation. Check availability in your zip code when booking.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What if I'm not happy with results?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer a 7-day satisfaction guarantee on all services. If you're not thrilled, we'll book a follow-up touchup at no charge. For injectables, we provide aftercare + support. Your confidence is our metric.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Are there any health restrictions?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We'll discuss any allergies, medications, or skin conditions during your consultation. Pregnancy restrictions apply to certain injectables and IV formulas. Our providers will customize your plan for safety. Full transparency always.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What's your cancellation policy?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Cancel for free up to 24 hours before your appointment. Cancellations within 24 hours incur 50% of the service fee (we hold the slot for you). No-shows are charged in full. Life happens—we're flexible, just give us notice.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram/Social Feed -->
+    <section class="social-section">
+        <h2>Follow Our Glow Transformation Story</h2>
+        <div class="social-grid">
+            <div class="social-post">
+                <div class="social-image">
+                    <span class="social-platform">📸</span>
+                    ✨
+                </div>
+                <div class="social-content">
+                    <div class="social-text">"Lash extensions at home = game changer. No commute, full glamour. 👀✨"</div>
+                    <div class="social-meta">
+                        <span>❤️ 287 likes</span>
+                        <span>💬 45 comments</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-post">
+                <div class="social-image">
+                    <span class="social-platform">📸</span>
+                    💉
+                </div>
+                <div class="social-content">
+                    <div class="social-text">"Sunday Glow-Up: IV drip + facial in my living room. Hydrated AF. 💚"</div>
+                    <div class="social-meta">
+                        <span>❤️ 412 likes</span>
+                        <span>💬 63 comments</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-post">
+                <div class="social-image">
+                    <span class="social-platform">📸</span>
+                    🎀
+                </div>
+                <div class="social-content">
+                    <div class="social-text">"Wedding week prep: Brows microbladed + confidence maxed out. Worth it 100%"</div>
+                    <div class="social-meta">
+                        <span>❤️ 568 likes</span>
+                        <span>💬 89 comments</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-post">
+                <div class="social-image">
+                    <span class="social-platform">📸</span>
+                    💅
+                </div>
+                <div class="social-content">
+                    <div class="social-text">"Luxury nails. Luxury comfort. Your home = the best salon. 💖"</div>
+                    <div class="social-meta">
+                        <span>❤️ 334 likes</span>
+                        <span>💬 52 comments</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-post">
+                <div class="social-image">
+                    <span class="social-platform">📸</span>
+                    😍
+                </div>
+                <div class="social-content">
+                    <div class="social-text">"Skin glow-up: Microneedling facial delivered. Results are GLOWING 🌟"</div>
+                    <div class="social-meta">
+                        <span>❤️ 621 likes</span>
+                        <span>💬 114 comments</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-post">
+                <div class="social-image">
+                    <span class="social-platform">📸</span>
+                    🏠
+                </div>
+                <div class="social-content">
+                    <div class="social-text">"Your home, our expertise. Med-spa level treatments. Zero commute energy 💫"</div>
+                    <div class="social-meta">
+                        <span>❤️ 479 likes</span>
+                        <span>💬 76 comments</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="final-cta-content">
+            <h2>Your Glow Transformation Starts Now</h2>
+            <p>Schedule your first appointment today. Same-day bookings available. Join 3,000+ Miamians living their best, most confident lives.</p>
+            <button class="cta-button" onclick="openBookingModal()">Book Your First Glow Session</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GlowMobile</h4>
+                <p>Luxury esthetics & wellness delivered to your Miami home. No commute. Maximum glow.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📷</a>
+                    <a href="#">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">IV Therapy</a></li>
+                    <li><a href="#services">Injectables</a></li>
+                    <li><a href="#services">Lash & Brow</a></li>
+                    <li><a href="#services">Facials</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Providers</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Consent Forms</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 GlowMobile. All rights reserved. Licensed estheticians & nurse injectors. Medical-grade equipment.</p>
+            <p>📍 Serving: Brickell, Coral Gables, Wynwood, Design District & surrounding Miami areas</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBookingModal()">✕</button>
+            <div class="modal-header">
+                <h2>Book Your Glow Appointment</h2>
+                <p>Choose your service and date. We'll call to confirm.</p>
+            </div>
+            <form onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label>Service</label>
+                    <select required>
+                        <option value="">Select a service</option>
+                        <option value="iv">IV Therapy Drip</option>
+                        <option value="injectables">Injectables (Botox/Fillers)</option>
+                        <option value="lash">Lash Extensions & Lifts</option>
+                        <option value="brow">Brow Microblading & Shaping</option>
+                        <option value="facial">Luxury Facials</option>
+                        <option value="bundle">Glow Up Bundle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" placeholder="Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="(305) 555-0000" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Time Preference</label>
+                    <select required>
+                        <option value="">Select time</option>
+                        <option value="morning">Morning (8 AM - 12 PM)</option>
+                        <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+                        <option value="evening">Evening (5 PM - 9 PM)</option>
+                        <option value="flexible">Flexible</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Special Requests or Notes</label>
+                    <textarea placeholder="Any allergies, preferences, or questions?"></textarea>
+                </div>
+                <button type="submit" class="cta-button">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Booking Modal Functions
+        function openBookingModal() {
+            document.getElementById('bookingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleBooking(event) {
+            event.preventDefault();
+            alert('Thank you for booking! Our team will call within 1 hour to confirm your appointment. Check your email for details.');
+            closeBookingModal();
+            event.target.reset();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+
+        // Carousel Functions
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-card');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'next');
+                if (index === n) {
+                    slide.classList.add('active');
+                } else if (index === (n + 1) % totalSlides) {
+                    slide.classList.add('next');
+                }
+            });
+
+            // Update dots
+            const dots = document.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === n);
+            });
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(currentSlide);
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto-rotate carousel every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // FAQ Toggle Functions
+        function toggleFAQ(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+
+            // Close other open items
+            document.querySelectorAll('.faq-item').forEach(faqItem => {
+                if (faqItem !== item && faqItem.classList.contains('active')) {
+                    faqItem.classList.remove('active');
+                }
+            });
+        }
+
+        // Smooth scroll behavior enhancement
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Initialize carousel
+        showSlide(0);
+    </script>
+</body>
+</html>
