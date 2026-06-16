@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CareCompanion - Non-medical companion care for seniors 65+ in Miami. Daily check-ins, errands, meals, social activities. Peace of mind for families.">
+    <title>CareCompanion | Senior Companion Care in Miami</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage: #9CAF88;
+            --sage-light: #E8EDE5;
+            --warm-gray: #7A7A7A;
+            --coral: #E87B5F;
+            --coral-light: #F5D4C8;
+            --off-white: #FAFAF7;
+            --white: #FFFFFF;
+            --text-dark: #2C2C2C;
+            --text-light: #6B6B6B;
+            --border-light: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--off-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        a {
+            color: var(--coral);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--sage);
+        }
+
+        button {
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--coral);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #d46b51;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(232, 123, 95, 0.25);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--coral);
+            border: 2px solid var(--coral);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--coral-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--sage);
+        }
+
+        .logo span {
+            color: var(--coral);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--coral);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--sage-light) 0%, var(--coral-light) 100%);
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        .hero-text h1 .accent {
+            color: var(--coral);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+            background: var(--white);
+            border-radius: 16px;
+            aspect-ratio: 4/5;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(156, 175, 136, 0.1) 100%);
+        }
+
+        .hero-placeholder {
+            font-size: 120px;
+            color: var(--sage);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px;
+                margin-top: 60px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                display: none;
+            }
+        }
+
+        /* Problem/Solution Section */
+        .problem-solution {
+            padding: 80px 20px;
+            background-color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .problem-card, .solution-card {
+            padding: 40px;
+            border-radius: 16px;
+        }
+
+        .problem-card {
+            background-color: #FFF5F0;
+            border-left: 6px solid var(--coral);
+        }
+
+        .problem-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--coral);
+        }
+
+        .problem-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .problem-card li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .problem-card li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+            font-weight: 700;
+        }
+
+        .solution-card {
+            background-color: #F0F8F2;
+            border-left: 6px solid var(--sage);
+        }
+
+        .solution-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--sage);
+        }
+
+        .solution-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .solution-card li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .solution-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--sage);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 20px;
+            background-color: var(--off-white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* How it Works */
+        .how-it-works {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--sage-light) 0%, transparent 100%);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--sage);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: auto;
+            width: 48%;
+            text-align: right;
+            padding-right: 40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            width: 48%;
+            padding-left: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--coral);
+            border: 4px solid white;
+            border-radius: 50%;
+            top: 30px;
+            box-shadow: 0 0 0 4px var(--sage);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--coral);
+        }
+
+        .timeline-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: 100%;
+                margin: 0;
+                padding-left: 80px;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+
+        /* Caregiver Quality */
+        .caregiver-quality {
+            padding: 80px 20px;
+            background-color: white;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .quality-features {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .quality-feature {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .quality-feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--sage-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .quality-feature-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .quality-feature-text p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .quality-image {
+            background: linear-gradient(135deg, var(--sage-light), var(--coral-light));
+            border-radius: 16px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .quality-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .quality-image {
+                display: none;
+            }
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 20px;
+            background-color: var(--off-white);
+        }
+
+        .pricing-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-intro {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .pricing-intro p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .slider-container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .slider-label span:last-child {
+            color: var(--coral);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(to right, var(--sage), var(--coral));
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: 3px solid var(--coral);
+            box-shadow: 0 2px 8px rgba(232, 123, 95, 0.3);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: 3px solid var(--coral);
+            box-shadow: 0 2px 8px rgba(232, 123, 95, 0.3);
+        }
+
+        .pricing-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .price-box {
+            background: linear-gradient(135deg, var(--sage-light), var(--off-white));
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .price-box label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--coral);
+            margin-bottom: 5px;
+        }
+
+        .price-period {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .pricing-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .plan-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            border: 2px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .plan-card:hover {
+            border-color: var(--coral);
+            box-shadow: 0 12px 30px rgba(232, 123, 95, 0.15);
+        }
+
+        .plan-card.featured {
+            border-color: var(--coral);
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(232, 123, 95, 0.2);
+        }
+
+        .plan-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--sage);
+        }
+
+        .plan-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .plan-features li::before {
+            content: '✓ ';
+            color: var(--sage);
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .plan-cta {
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-display {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--coral-light), var(--sage-light));
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .testimonial-title {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 80px 20px;
+            background-color: white;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 24px;
+            background-color: var(--off-white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: var(--sage-light);
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--coral);
+            font-size: 1.5rem;
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: var(--white);
+        }
+
+        .faq-answer.open {
+            padding: 24px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--sage), var(--sage-light));
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background-color: var(--coral);
+            color: white;
+            font-size: 1.1rem;
+            padding: 16px 48px;
+        }
+
+        .cta-button:hover {
+            background-color: #d46b51;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .badge-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .footer-column h4 {
+            color: var(--coral);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column a {
+            color: #BDBDBD;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-column a:hover {
+            color: var(--coral);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 30px;
+            text-align: center;
+            color: #BDBDBD;
+            font-size: 0.85rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            color: var(--coral);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--coral);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background-color: var(--coral);
+            color: white;
+            margin-top: 20px;
+        }
+
+        .form-submit:hover {
+            background-color: #d46b51;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">Care<span>Companion</span></div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#caregivers">Caregivers</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Stories</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="nav-cta">
+                <button class="btn-secondary" onclick="openConsultationModal()">Schedule Call</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content container">
+            <div class="hero-text">
+                <h1>Peace of Mind For <span class="accent">Your Loved One</span></h1>
+                <p>Non-medical companion care that feels like friendship. Daily check-ins, meal prep, errands, and social activities—so seniors stay active, independent, and connected.</p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="openConsultationModal()">Schedule Consultation</button>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-placeholder">👥</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section class="problem-solution">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Companion Care Difference</h2>
+                <p>Families in Miami deserve care that preserves dignity and independence, not clinical warehousing.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Without Companion Care</h3>
+                    <ul>
+                        <li>Isolation and loneliness increasing</li>
+                        <li>Health declining from inactivity</li>
+                        <li>Missed meals & medication reminders</li>
+                        <li>Adult children stressed, unable to check in</li>
+                        <li>Loss of independence & purpose</li>
+                        <li>Emergency situations caught too late</li>
+                    </ul>
+                </div>
+                <div class="solution-card">
+                    <h3>With CareCompanion</h3>
+                    <ul>
+                        <li>Daily meaningful human connection</li>
+                        <li>Active lifestyle & social engagement</li>
+                        <li>Regular meals, meds, & wellness checks</li>
+                        <li>Families have real peace of mind</li>
+                        <li>Dignity & choice in how care happens</li>
+                        <li>Early intervention saves crises</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>What We Provide</h2>
+                <p>Personalized companionship tailored to what matters most to your parent.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🍽️</div>
+                    <h3>Meal Prep & Nutrition</h3>
+                    <p>Cooking favorite meals, grocery shopping, dietary compliance. Eating well matters—we make it easy.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✓</div>
+                    <h3>Daily Check-Ins</h3>
+                    <p>Regular wellness visits. We spot changes early, remind about medications, and keep communication flowing.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚗</div>
+                    <h3>Errands & Transport</h3>
+                    <p>Doctor appointments, pharmacy runs, banking, shopping. We drive so your parent stays independent.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Social Activities</h3>
+                    <p>Museum visits, parks, classes, crafts. Engagement keeps minds sharp and spirits lifted.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏡</div>
+                    <h3>Light Housekeeping</h3>
+                    <p>Tidying, laundry, organization. A clean home supports wellness and dignity.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3>Genuine Friendship</h3>
+                    <p>Someone to talk to, listen to stories, share laughs. Companionship is the heart of what we do.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how">
+        <div class="container">
+            <div class="section-header">
+                <h2>How CareCompanion Works</h2>
+                <p>Simple, transparent, and centered on your parent's needs.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>1. Free Consultation</h4>
+                        <p>We talk with you and your parent to understand their lifestyle, preferences, and what matters most. No pressure—just conversation.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>2. Caregiver Match</h4>
+                        <p>We hand-select a background-checked, trained caregiver who is a personality and values fit. Chemistry matters.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>3. Customized Plan</h4>
+                        <p>Together we build a flexible schedule: 2 hours weekly, full days, whatever fits. You're in control.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>4. Weekly Check-Ins</h4>
+                        <p>We stay in touch. Updates on your parent's week, adjustments as needs change, always proactive.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>5. 24/7 Support</h4>
+                        <p>Questions? Emergencies? Our team is on call. You're never alone managing your parent's care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Caregiver Quality -->
+    <section class="caregiver-quality" id="caregivers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Caregivers You Can Trust</h2>
+                <p>Every caregiver is vetted, trained, and committed to dignity and safety.</p>
+            </div>
+            <div class="quality-grid">
+                <div class="quality-features">
+                    <div class="quality-feature">
+                        <div class="quality-feature-icon">✓</div>
+                        <div class="quality-feature-text">
+                            <h4>Background Checked</h4>
+                            <p>FBI/State criminal background verification, employment history, reference checks.</p>
+                        </div>
+                    </div>
+                    <div class="quality-feature">
+                        <div class="quality-feature-icon">🎓</div>
+                        <div class="quality-feature-text">
+                            <h4>Trained & Certified</h4>
+                            <p>CPR/First Aid, elder care best practices, dementia sensitivity, dignity-first approach.</p>
+                        </div>
+                    </div>
+                    <div class="quality-feature">
+                        <div class="quality-feature-icon">❤️</div>
+                        <div class="quality-feature-text">
+                            <h4>Passion for Service</h4>
+                            <p>We hire people who genuinely love working with seniors, not just filling shifts.</p>
+                        </div>
+                    </div>
+                    <div class="quality-feature">
+                        <div class="quality-feature-icon">🔄</div>
+                        <div class="quality-feature-text">
+                            <h4>Continuity Matched</h4>
+                            <p>Same caregiver builds trust and knows your parent's routine, preferences, and personality.</p>
+                        </div>
+                    </div>
+                    <div class="quality-feature">
+                        <div class="quality-feature-icon">🛡️</div>
+                        <div class="quality-feature-text">
+                            <h4>Licensed & Insured</h4>
+                            <p>Full liability coverage, bonded staff, professional standards every visit.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="quality-image">👩‍💼</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container pricing-content">
+            <div class="section-header">
+                <h2>Flexible Pricing That Works For You</h2>
+            </div>
+            <div class="pricing-intro">
+                <p>Adjust the slider to see your personalized weekly cost. Cancel anytime—no long-term contracts.</p>
+            </div>
+            <div class="slider-container">
+                <div class="slider-label">
+                    <span>Hours per week:</span>
+                    <span id="hours-display">5</span>
+                </div>
+                <input type="range" id="hours-slider" min="2" max="40" value="5" step="1" oninput="updatePricing()">
+            </div>
+            <div class="pricing-display">
+                <div class="price-box">
+                    <label>Weekly Cost</label>
+                    <div class="price-amount" id="weekly-price">$150</div>
+                    <div class="price-period">per week</div>
+                </div>
+                <div class="price-box">
+                    <label>Monthly Estimate</label>
+                    <div class="price-amount" id="monthly-price">$600</div>
+                    <div class="price-period">approximately</div>
+                </div>
+            </div>
+
+            <div class="pricing-plans">
+                <div class="plan-card">
+                    <h3 class="plan-name">Part-Time Companion</h3>
+                    <p class="plan-description">Perfect for ongoing daily support</p>
+                    <ul class="plan-features">
+                        <li>2–10 hours per week</li>
+                        <li>Flexible scheduling</li>
+                        <li>One dedicated caregiver</li>
+                        <li>Meal prep & errands</li>
+                        <li>Social activities</li>
+                        <li>Weekly family updates</li>
+                    </ul>
+                    <button class="btn-primary plan-cta" onclick="openConsultationModal()">Get Started</button>
+                </div>
+                <div class="plan-card featured">
+                    <h3 class="plan-name">Regular Companion</h3>
+                    <p class="plan-description">Most popular—consistent daily care</p>
+                    <ul class="plan-features">
+                        <li>10–20 hours per week</li>
+                        <li>Scheduled recurring visits</li>
+                        <li>One dedicated caregiver</li>
+                        <li>All meals & light housekeeping</li>
+                        <li>Regular activities & outings</li>
+                        <li>Bi-weekly family check-ins</li>
+                        <li>Priority support access</li>
+                    </ul>
+                    <button class="btn-primary plan-cta" onclick="openConsultationModal()">Get Started</button>
+                </div>
+                <div class="plan-card">
+                    <h3 class="plan-name">Full-Time Companion</h3>
+                    <p class="plan-description">Comprehensive daily living support</p>
+                    <ul class="plan-features">
+                        <li>20–40 hours per week</li>
+                        <li>Backup caregiver support</li>
+                        <li>Full daily coverage</li>
+                        <li>All services included</li>
+                        <li>Weekly family calls</li>
+                        <li>24/7 emergency support</li>
+                    </ul>
+                    <button class="btn-primary plan-cta" onclick="openConsultationModal()">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Stories From Miami Families</h2>
+                <p>Real families. Real peace of mind.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Mom was isolating after Dad passed. Within weeks of Maria visiting twice a week, she was joking again, making recipes, going to the park. We finally breathe easier."</p>
+                    <p class="testimonial-author">Sarah L.</p>
+                    <p class="testimonial-title">Adult daughter, Miami Beach</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"My dad is 82, still independent, but we worried about his eating and medicine. Carlos comes by every morning—now we know he's taking his meds and he actually eats real food. Worth every penny."</p>
+                    <p class="testimonial-author">Michael T.</p>
+                    <p class="testimonial-title">Adult son, Coral Gables</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"I work full-time in NYC. Mom's in Brickell. CareCompanion lets me be a daughter instead of a crisis manager. The updates give me real peace of mind."</p>
+                    <p class="testimonial-author">Jennifer K.</p>
+                    <p class="testimonial-title">Adult daughter, Long-distance caregiver</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"My husband had a stroke. Patricia helped him get to therapy, organized his pills, did the shopping. Not medical, but everything that lets him recover with dignity at home."</p>
+                    <p class="testimonial-author">Dorothy M.</p>
+                    <p class="testimonial-title">Spouse, Wynwood</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container faq-container">
+            <div class="section-header">
+                <h2>Questions? We've Got Answers</h2>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is companion care the same as in-home nursing?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>No. We provide non-medical companionship, daily check-ins, errands, and social engagement. If your parent needs wound care, injections, or medical procedures, they need a nurse. Many families use both—a nurse for medical needs, and CareCompanion for living well and staying connected.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do you match caregivers?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We listen first. What are your parent's interests? Language preferences? Personality fit? Then we select from our team of background-checked caregivers. Usually it takes 1–2 weeks to find the right match. Once matched, we keep the same caregiver to build real trust.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What if my parent doesn't like the first caregiver?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We switch immediately. No judgment—sometimes personalities just don't click. You can request a different caregiver anytime. Good matches take care of both the senior and the family's peace of mind.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do you require long-term contracts?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>No contracts. Month-to-month is standard. We'd rather earn your trust every day than lock you in. You can adjust hours, pause during travel, or cancel with two weeks' notice.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Are your caregivers insured and bonded?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes. All caregivers are bonded, background-checked, and covered under our liability insurance. We also carry health and safety certifications.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can caregivers help with mobility or bathing?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes—light assistance. We can help with balance, light transfers, and general assistance. Complex medical care (wound care, catheter changes, etc.) requires a nurse. We work with families to define scope clearly upfront.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What areas of Miami do you serve?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We serve all of Miami-Dade County: Miami Beach, Coral Gables, Brickell, Wynwood, Coconut Grove, Homestead, and surrounding neighborhoods. Just tell us where your parent is, and we'll let you know availability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Bring Peace of Mind Home?</h2>
+            <p>Start with a free consultation. We'll listen, answer your questions, and build a plan that fits your family's needs.</p>
+            <button class="btn-primary cta-button" onclick="openConsultationModal()">Schedule Your Free Consultation</button>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="badge-icon">✓</span>
+                    <span>Background Checked</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="badge-icon">🛡️</span>
+                    <span>Fully Insured</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="badge-icon">💬</span>
+                    <span>24/7 Support</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="badge-icon">⏱️</span>
+                    <span>No Long-Term Contracts</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>CareCompanion</h4>
+                <p style="color: #BDBDBD; font-size: 0.9rem; line-height: 1.6;">Non-medical companion care for seniors 65+ in Miami. Helping families stay connected, independent, and thriving.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Meal Prep</a></li>
+                    <li><a href="#services">Daily Check-Ins</a></li>
+                    <li><a href="#services">Errands & Transport</a></li>
+                    <li><a href="#services">Social Activities</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#how">How It Works</a></li>
+                    <li><a href="#caregivers">Our Caregivers</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+13055551234">(305) 555-1234</a></li>
+                    <li><a href="mailto:hello@carecompanion.miami">hello@carecompanion.miami</a></li>
+                    <li><p style="color: #BDBDBD; font-size: 0.9rem;">Miami, FL 33101</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CareCompanion. All rights reserved. | <a href="#" style="color: #BDBDBD;">Privacy Policy</a> | <a href="#" style="color: #BDBDBD;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Consultation Modal -->
+    <div id="consultationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule a Consultation</h2>
+                <button class="close-btn" onclick="closeConsultationModal()">×</button>
+            </div>
+            <form onsubmit="submitConsultation(event)">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="senior-name">Your Parent's Name</label>
+                    <input type="text" id="senior-name" name="senior-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Tell us a bit about their needs</label>
+                    <textarea id="message" name="message"></textarea>
+                </div>
+                <button type="submit" class="form-submit">Schedule Call</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Consultation Modal
+        function openConsultationModal() {
+            document.getElementById('consultationModal').classList.add('show');
+        }
+
+        function closeConsultationModal() {
+            document.getElementById('consultationModal').classList.remove('show');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('consultationModal');
+            if (event.target === modal) {
+                closeConsultationModal();
+            }
+        }
+
+        function submitConsultation(event) {
+            event.preventDefault();
+            alert('Thank you! We'll be in touch within 24 hours to schedule your consultation.');
+            closeConsultationModal();
+            document.querySelector('form').reset();
+        }
+
+        // Pricing Slider
+        function updatePricing() {
+            const hours = document.getElementById('hours-slider').value;
+            const hourlyRate = 30;
+            const weeklyPrice = hours * hourlyRate;
+            const monthlyPrice = Math.round(weeklyPrice * 4.3);
+
+            document.getElementById('hours-display').textContent = hours;
+            document.getElementById('weekly-price').textContent = '$' + weeklyPrice;
+            document.getElementById('monthly-price').textContent = '$' + monthlyPrice;
+        }
+
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+
+            if (answer.classList.contains('open')) {
+                answer.classList.remove('open');
+                toggle.textContent = '+';
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer.open').forEach(item => {
+                    item.classList.remove('open');
+                    item.previousElementSibling.querySelector('.faq-toggle').textContent = '+';
+                });
+
+                answer.classList.add('open');
+                toggle.textContent = '−';
+            }
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
