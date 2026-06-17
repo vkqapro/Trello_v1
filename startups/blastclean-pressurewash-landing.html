@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="BlastClean — South Florida's transparent pressure & soft washing. Instant online quotes, per-sq-ft pricing, and recurring curb-appeal plans. Book in 60 seconds." />
+<title>BlastClean — Pressure & Soft Washing in South Florida | Instant Online Quote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --teal-900:#042f2e;
+    --teal-800:#0a4d4a;
+    --teal-700:#0d7377;
+    --teal-500:#14b8a6;
+    --aqua:#2dd4bf;
+    --aqua-glow:#5eead4;
+    --lime:#c6f135;
+    --lime-bright:#d6ff4a;
+    --white:#ffffff;
+    --ink:#06201f;
+    --mist:#f3fbfa;
+    --muted:#5b7472;
+    --line:rgba(13,115,119,.14);
+    --shadow-lg:0 30px 60px -20px rgba(4,47,46,.45);
+    --shadow-md:0 12px 30px -12px rgba(4,47,46,.35);
+    --radius:22px;
+    --max:1180px;
+    --font-display:'Sora',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--font-display);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  section{position:relative}
+  .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:clamp(20px,5vw,40px)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-display);font-weight:700;font-size:.74rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--teal-700);
+    background:rgba(20,184,166,.12);padding:7px 14px;border-radius:100px;
+  }
+  .eyebrow.on-dark{color:var(--lime-bright);background:rgba(198,241,53,.12)}
+  .section-head{max-width:680px;margin-bottom:clamp(34px,5vw,56px)}
+  .section-head h2{font-size:clamp(2rem,5vw,3.2rem);margin:18px 0 14px}
+  .section-head p{font-size:1.08rem;color:var(--muted)}
+  .lime{color:var(--teal-700)}
+  .lead-accent{color:var(--aqua)}
+
+  /* Buttons */
+  .btn{
+    --bg:var(--lime);--fg:var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--font-display);font-weight:700;font-size:1rem;
+    padding:16px 28px;border-radius:100px;border:none;cursor:pointer;
+    background:var(--bg);color:var(--fg);
+    box-shadow:0 10px 26px -8px rgba(198,241,53,.7);
+    transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .2s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 18px 38px -10px rgba(198,241,53,.85)}
+  .btn:active{transform:translateY(0)}
+  .btn--ghost{
+    --bg:transparent;--fg:var(--white);
+    border:1.5px solid rgba(255,255,255,.4);box-shadow:none;
+  }
+  .btn--ghost:hover{background:rgba(255,255,255,.1);box-shadow:none}
+  .btn--teal{--bg:var(--teal-700);--fg:#fff;box-shadow:0 10px 26px -10px rgba(13,115,119,.7)}
+  .btn--teal:hover{box-shadow:0 18px 38px -12px rgba(13,115,119,.8)}
+  .btn--lg{padding:18px 34px;font-size:1.08rem}
+  .btn--block{width:100%}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:800;font-size:1.32rem}
+  .brand .dot{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--teal-700),var(--aqua));color:#fff;
+    box-shadow:0 6px 16px -6px rgba(13,115,119,.7);
+  }
+  .brand .dot svg{width:20px;height:20px}
+  .brand b{color:var(--teal-700)}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-weight:600;font-size:.95rem;color:var(--ink);opacity:.82;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .nav-cta .phone{font-family:var(--font-display);font-weight:700;color:var(--teal-700);font-size:.95rem}
+  .burger{display:none;background:none;border:none;cursor:pointer;width:42px;height:42px;border-radius:10px}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px;transition:.3s}
+
+  /* Hero */
+  .hero{
+    background:
+      radial-gradient(900px 500px at 88% -10%,rgba(45,212,191,.28),transparent 60%),
+      radial-gradient(700px 500px at -5% 110%,rgba(198,241,53,.16),transparent 55%),
+      linear-gradient(160deg,var(--teal-900),var(--teal-800) 60%,#063f3c);
+    color:#fff;overflow:hidden;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    padding-block:clamp(56px,8vw,96px)}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.3rem);margin:22px 0}
+  .hero h1 .grad{
+    background:linear-gradient(100deg,var(--aqua),var(--lime-bright));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.sub{font-size:1.18rem;color:rgba(255,255,255,.86);max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 26px}
+  .hero-trust{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+  .hero-trust .ht{display:flex;align-items:center;gap:9px;font-size:.92rem;color:rgba(255,255,255,.82)}
+  .hero-trust svg{width:18px;height:18px;color:var(--lime-bright);flex:none}
+  .hero-stats{display:flex;gap:30px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+  .hero-stats .n{font-family:var(--font-display);font-weight:800;font-size:2rem;color:var(--lime-bright);line-height:1}
+  .hero-stats .l{font-size:.82rem;color:rgba(255,255,255,.72);margin-top:5px}
+
+  /* Hero visual / slider */
+  .hero-visual{position:relative}
+  .slider{
+    position:relative;width:100%;aspect-ratio:4/3.2;border-radius:26px;overflow:hidden;
+    box-shadow:var(--shadow-lg);user-select:none;touch-action:none;cursor:ew-resize;
+    border:1px solid rgba(255,255,255,.18);
+  }
+  .slider .layer{position:absolute;inset:0;display:flex;align-items:flex-end;padding:18px}
+  .slider .dirty{
+    background:
+      repeating-linear-gradient(48deg,rgba(40,55,45,.5) 0 7px,rgba(60,75,60,.32) 7px 15px),
+      linear-gradient(150deg,#7c8a6a,#5d6b4e 55%,#3f4a36);
+  }
+  .slider .clean{
+    background:
+      radial-gradient(120% 80% at 70% 10%,rgba(94,234,212,.55),transparent 60%),
+      linear-gradient(150deg,#7fe9d8,#2dd4bf 55%,#0d7377);
+    clip-path:inset(0 0 0 50%);
+  }
+  .slider .lbl{
+    position:absolute;top:16px;font-family:var(--font-display);font-weight:700;font-size:.7rem;
+    letter-spacing:.13em;text-transform:uppercase;padding:6px 12px;border-radius:100px;color:#fff;
+  }
+  .slider .lbl.before{left:16px;background:rgba(20,20,20,.55)}
+  .slider .lbl.after{right:16px;background:rgba(13,115,119,.7)}
+  .slider .stamp{
+    color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.05rem;
+    text-shadow:0 2px 12px rgba(0,0,0,.5);position:relative;z-index:2;
+  }
+  .slider .handle{
+    position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.08);z-index:5;transform:translateX(-50%);
+  }
+  .slider .knob{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.3);color:var(--teal-700);
+  }
+  .slider .knob svg{width:22px;height:22px}
+  .hero-badge{
+    position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+    background:#fff;color:var(--ink);border-radius:100px;padding:11px 20px;
+    font-family:var(--font-display);font-weight:700;font-size:.86rem;white-space:nowrap;
+    box-shadow:var(--shadow-md);display:flex;align-items:center;gap:9px;z-index:6;
+  }
+  .hero-badge .star{color:#f5b50a}
+
+  /* Marquee */
+  .marquee{background:var(--lime);overflow:hidden;border-block:1px solid rgba(6,32,31,.1)}
+  .marquee-track{display:flex;gap:48px;white-space:nowrap;animation:slide 26s linear infinite;padding:13px 0;width:max-content}
+  .marquee span{font-family:var(--font-display);font-weight:700;font-size:.92rem;color:var(--ink);display:flex;align-items:center;gap:48px}
+  .marquee span::after{content:"●";color:var(--teal-700);font-size:.6rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* Why / pain */
+  .why{padding-block:clamp(64px,9vw,110px)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,64px);align-items:center}
+  .pain-cards{display:grid;gap:16px}
+  .pain-card{
+    display:flex;gap:16px;padding:22px;border-radius:18px;background:var(--mist);
+    border:1px solid var(--line);transition:transform .25s,box-shadow .25s;
+  }
+  .pain-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .pain-card .ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--teal-700),var(--aqua));color:#fff}
+  .pain-card .ic svg{width:24px;height:24px}
+  .pain-card h4{font-size:1.08rem;margin-bottom:4px}
+  .pain-card p{font-size:.94rem;color:var(--muted)}
+  .why-callout{
+    background:linear-gradient(155deg,var(--teal-900),var(--teal-700));color:#fff;
+    border-radius:var(--radius);padding:clamp(28px,4vw,40px);box-shadow:var(--shadow-lg);
+  }
+  .why-callout h3{font-size:1.7rem;margin-bottom:14px}
+  .why-callout .grad{color:var(--lime-bright)}
+  .why-callout p{color:rgba(255,255,255,.85);margin-bottom:22px}
+  .checklist{display:grid;gap:12px;margin-bottom:24px}
+  .checklist li{display:flex;gap:11px;align-items:flex-start;list-style:none;font-size:.96rem;color:rgba(255,255,255,.92)}
+  .checklist svg{width:20px;height:20px;color:var(--lime-bright);flex:none;margin-top:2px}
+
+  /* Services */
+  .services{padding-block:clamp(64px,9vw,110px);background:var(--mist)}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .svc{
+    background:#fff;border-radius:var(--radius);padding:26px;border:1px solid var(--line);
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;position:relative;overflow:hidden;
+  }
+  .svc::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;
+    background:linear-gradient(90deg,var(--teal-700),var(--aqua),var(--lime));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .svc:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+  .svc:hover::before{transform:scaleX(1)}
+  .svc .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;
+    background:linear-gradient(135deg,rgba(20,184,166,.16),rgba(198,241,53,.18));color:var(--teal-700)}
+  .svc .ic svg{width:28px;height:28px}
+  .svc h3{font-size:1.22rem;margin-bottom:8px}
+  .svc p{font-size:.92rem;color:var(--muted);min-height:60px}
+  .svc .price{margin-top:14px;padding-top:16px;border-top:1px dashed var(--line);
+    display:flex;align-items:baseline;gap:6px;font-family:var(--font-display)}
+  .svc .price .amt{font-weight:800;font-size:1.6rem;color:var(--teal-700)}
+  .svc .price .unit{font-size:.84rem;color:var(--muted)}
+  .svc .tag{position:absolute;top:18px;right:18px;font-family:var(--font-display);font-weight:700;font-size:.64rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--teal-800);background:var(--lime);padding:4px 9px;border-radius:100px}
+
+  /* Compare big slider */
+  .compare{padding-block:clamp(64px,9vw,110px)}
+  .compare-stage{max-width:880px;margin-inline:auto}
+  .compare .slider{aspect-ratio:16/9}
+  .compare .slider .dirty{
+    background:
+      repeating-linear-gradient(35deg,rgba(55,45,35,.45) 0 9px,rgba(80,65,45,.28) 9px 20px),
+      linear-gradient(140deg,#9a8b6a,#6e5f44 55%,#4a3f2c);
+  }
+  .compare .slider .clean{
+    background:
+      radial-gradient(120% 90% at 75% 5%,rgba(214,255,74,.35),transparent 55%),
+      linear-gradient(140deg,#bdeee6,#5eead4 50%,#14b8a6);
+  }
+  .compare-hint{text-align:center;color:var(--muted);font-size:.92rem;margin-top:18px}
+  .compare-hint b{color:var(--teal-700)}
+
+  /* Quote / booking strip */
+  .booking{padding-block:clamp(64px,9vw,110px);background:var(--mist)}
+  .booking-card{
+    background:linear-gradient(155deg,var(--teal-900),var(--teal-700));color:#fff;
+    border-radius:28px;padding:clamp(34px,5vw,64px);box-shadow:var(--shadow-lg);
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;overflow:hidden;
+  }
+  .booking-card::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.4),transparent 70%);top:-120px;right:-80px}
+  .booking-card h2{font-size:clamp(1.9rem,4vw,2.8rem);position:relative;z-index:2}
+  .booking-card h2 .grad{color:var(--lime-bright)}
+  .booking-card p{color:rgba(255,255,255,.85);margin:14px 0 26px;position:relative;z-index:2}
+  .booking-steps{display:grid;gap:14px;position:relative;z-index:2}
+  .booking-steps .bs{display:flex;align-items:center;gap:14px}
+  .booking-steps .num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.12);font-family:var(--font-display);font-weight:800;color:var(--lime-bright)}
+  .booking-steps .bs strong{font-family:var(--font-display)}
+  .booking-steps .bs span{display:block;font-size:.85rem;color:rgba(255,255,255,.7)}
+  .booking-action{position:relative;z-index:2;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:20px;padding:28px;text-align:center}
+  .booking-action .big{font-family:var(--font-display);font-weight:800;font-size:1.3rem;margin-bottom:6px}
+  .booking-action .small{font-size:.88rem;color:rgba(255,255,255,.72);margin-bottom:20px}
+
+  /* Pricing */
+  .pricing{padding-block:clamp(64px,9vw,110px)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .plan{
+    background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:32px;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+  }
+  .plan:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .plan.featured{
+    background:linear-gradient(160deg,var(--teal-900),var(--teal-800));color:#fff;border-color:transparent;
+    box-shadow:var(--shadow-lg);transform:scale(1.03)
+  }
+  .plan.featured:hover{transform:scale(1.03) translateY(-6px)}
+  .plan .ribbon{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:.68rem;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--lime);padding:5px 12px;border-radius:100px;margin-bottom:16px}
+  .plan h3{font-size:1.3rem;margin-bottom:6px}
+  .plan .desc{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+  .plan.featured .desc{color:rgba(255,255,255,.75)}
+  .plan .cost{font-family:var(--font-display);display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+  .plan .cost .v{font-weight:800;font-size:2.6rem}
+  .plan .cost .p{font-size:.9rem;color:var(--muted)}
+  .plan.featured .cost .p{color:rgba(255,255,255,.7)}
+  .plan .save{font-size:.84rem;color:var(--teal-700);font-weight:600;margin-bottom:20px}
+  .plan.featured .save{color:var(--lime-bright)}
+  .plan ul{list-style:none;display:grid;gap:11px;margin-bottom:26px;flex:1}
+  .plan li{display:flex;gap:10px;font-size:.93rem;align-items:flex-start}
+  .plan li svg{width:18px;height:18px;color:var(--teal-500);flex:none;margin-top:3px}
+  .plan.featured li svg{color:var(--lime-bright)}
+  .pricing-note{text-align:center;margin-top:30px;color:var(--muted);font-size:.92rem}
+
+  /* Reviews */
+  .reviews{padding-block:clamp(64px,9vw,110px);background:var(--mist)}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .rev{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .25s,box-shadow .25s}
+  .rev:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+  .stars{color:#f5b50a;font-size:1.05rem;letter-spacing:2px;margin-bottom:12px}
+  .rev p{font-size:.96rem;margin-bottom:18px}
+  .rev .who{display:flex;align-items:center;gap:12px}
+  .rev .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:700;
+    background:linear-gradient(135deg,var(--teal-700),var(--aqua))}
+  .rev .who b{display:block;font-family:var(--font-display);font-size:.95rem}
+  .rev .who span{font-size:.82rem;color:var(--muted)}
+  .rev-summary{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .rev-summary .score{font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:var(--teal-700)}
+
+  /* Service area */
+  .area{padding-block:clamp(64px,9vw,110px)}
+  .area-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,5vw,60px);align-items:center}
+  .area-map{
+    aspect-ratio:1/1;border-radius:var(--radius);position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 60% 40%,rgba(45,212,191,.3),transparent 55%),
+      linear-gradient(160deg,var(--teal-900),var(--teal-700));
+    box-shadow:var(--shadow-lg);border:1px solid var(--line);display:grid;place-items:center;
+  }
+  .area-map .pin{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--lime-bright);
+    box-shadow:0 0 0 6px rgba(198,241,53,.25)}
+  .area-map .pin::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--lime-bright);
+    animation:ping 2.4s ease-out infinite;opacity:0}
+  @keyframes ping{0%{transform:scale(.5);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+  .area-map .label{font-family:var(--font-display);color:#fff;text-align:center}
+  .area-map .label .big{font-size:2.4rem;font-weight:800;color:var(--lime-bright)}
+  .area-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{font-family:var(--font-display);font-weight:600;font-size:.86rem;padding:9px 16px;border-radius:100px;
+    background:var(--mist);border:1px solid var(--line);color:var(--teal-800)}
+
+  /* FAQ */
+  .faq{padding-block:clamp(64px,9vw,110px);background:var(--mist)}
+  .faq-list{max-width:780px;margin-inline:auto;display:grid;gap:12px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:22px 24px;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;font-family:var(--font-display);font-weight:700;font-size:1.04rem;color:var(--ink)}
+  .faq-q .pm{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--teal-700);transition:transform .3s,background .3s}
+  .faq-item.open .pm{transform:rotate(45deg);background:var(--teal-700);color:#fff}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted)}
+  .faq-a p{padding:0 24px 22px;font-size:.96rem}
+
+  /* Final CTA */
+  .final{
+    background:
+      radial-gradient(700px 400px at 15% 0,rgba(198,241,53,.18),transparent 60%),
+      linear-gradient(150deg,var(--teal-900),var(--teal-800));
+    color:#fff;padding-block:clamp(64px,9vw,110px);text-align:center;
+  }
+  .final h2{font-size:clamp(2.1rem,5vw,3.4rem);max-width:760px;margin:18px auto 16px}
+  .final h2 .grad{background:linear-gradient(100deg,var(--aqua),var(--lime-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .final p{color:rgba(255,255,255,.85);max-width:560px;margin:0 auto 30px;font-size:1.1rem}
+  .final .hero-trust{justify-content:center;margin-top:30px}
+
+  /* Footer */
+  footer{background:var(--teal-900);color:rgba(255,255,255,.8);padding-block:48px 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:34px}
+  .foot-grid h5{font-family:var(--font-display);color:#fff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+  .foot-grid a{display:block;font-size:.92rem;margin-bottom:9px;color:rgba(255,255,255,.72);transition:color .2s}
+  .foot-grid a:hover{color:var(--lime-bright)}
+  .foot-grid p{font-size:.92rem;color:rgba(255,255,255,.66)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem;color:rgba(255,255,255,.55)}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(4,32,31,.7);backdrop-filter:blur(6px);
+    z-index:200;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s;
+  }
+  .modal-overlay.show{display:flex;opacity:1}
+  .modal{
+    background:#fff;border-radius:26px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
+    box-shadow:var(--shadow-lg);transform:translateY(20px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .modal-overlay.show .modal{transform:translateY(0) scale(1)}
+  .modal-head{padding:24px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .modal-head h3{font-size:1.3rem}
+  .modal-head .sub{font-size:.88rem;color:var(--muted);margin-top:4px}
+  .modal-close{background:var(--mist);border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.2rem;color:var(--muted);flex:none;transition:background .2s}
+  .modal-close:hover{background:#e6f4f2}
+  .progress{height:5px;background:var(--mist);border-radius:100px;overflow:hidden;margin:0 28px 4px}
+  .progress .bar{height:100%;width:25%;background:linear-gradient(90deg,var(--teal-700),var(--lime));border-radius:100px;transition:width .35s}
+  .step-count{padding:14px 28px 0;font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-700)}
+  .modal-body{padding:8px 28px 24px}
+  .step{display:none;animation:fade .35s ease}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .step h4{font-size:1.22rem;margin-bottom:16px}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{
+    border:1.5px solid var(--line);border-radius:15px;padding:18px;cursor:pointer;text-align:left;background:#fff;
+    display:flex;gap:13px;align-items:center;transition:border-color .2s,background .2s,transform .15s;font-family:var(--font-body)
+  }
+  .opt:hover{border-color:var(--aqua);transform:translateY(-2px)}
+  .opt.selected{border-color:var(--teal-700);background:rgba(20,184,166,.07)}
+  .opt .oic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(135deg,rgba(20,184,166,.15),rgba(198,241,53,.18));color:var(--teal-700)}
+  .opt .oic svg{width:22px;height:22px}
+  .opt b{display:block;font-family:var(--font-display);font-size:.98rem}
+  .opt span{font-size:.8rem;color:var(--muted)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:var(--font-display);font-weight:600;font-size:.88rem;margin-bottom:7px}
+  .field input,.field select{
+    width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:13px;font-family:var(--font-body);font-size:1rem;
+    transition:border-color .2s;background:#fff;color:var(--ink)
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--teal-700)}
+  .size-readout{text-align:center;margin:8px 0 20px}
+  .size-readout .v{font-family:var(--font-display);font-weight:800;font-size:2.4rem;color:var(--teal-700)}
+  .size-readout .u{color:var(--muted);font-size:.9rem}
+  input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:100px;background:var(--mist);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--teal-700);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--teal-700);cursor:pointer;border:3px solid #fff}
+  .estimate{background:var(--mist);border-radius:16px;padding:20px;margin:18px 0;text-align:center;border:1px dashed var(--teal-500)}
+  .estimate .lab{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .estimate .amt{font-family:var(--font-display);font-weight:800;font-size:2.2rem;color:var(--teal-700);margin:4px 0}
+  .estimate .fine{font-size:.78rem;color:var(--muted)}
+  .modal-nav{display:flex;gap:12px;margin-top:8px}
+  .modal-nav .btn{flex:1}
+  .btn-back{background:var(--mist);color:var(--muted);box-shadow:none;flex:0 0 auto;padding-inline:22px}
+  .btn-back:hover{background:#e6f4f2;transform:none;box-shadow:none}
+  .success{text-align:center;padding:20px 0}
+  .success .check{width:78px;height:78px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--teal-700),var(--aqua));color:#fff;box-shadow:0 12px 30px -10px rgba(13,115,119,.7)}
+  .success .check svg{width:38px;height:38px}
+  .success h4{font-size:1.5rem;margin-bottom:10px}
+  .success p{color:var(--muted);margin-bottom:8px}
+  .success .recap{background:var(--mist);border-radius:14px;padding:16px;text-align:left;margin:18px 0;font-size:.9rem}
+  .success .recap div{display:flex;justify-content:space-between;padding:4px 0}
+  .success .recap b{font-family:var(--font-display)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media(max-width:960px){
+    .hero .wrap{grid-template-columns:1fr;gap:54px}
+    .hero-visual{max-width:520px;margin-inline:auto;width:100%}
+    .why-grid,.booking-card,.area-grid{grid-template-columns:1fr}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .plans{grid-template-columns:1fr;gap:18px}
+    .plan.featured{transform:none}
+    .plan.featured:hover{transform:translateY(-6px)}
+    .rev-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:680px){
+    .nav-links,.nav-cta .phone{display:none}
+    .burger{display:block}
+    .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;
+      background:#fff;padding:18px 24px;gap:18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-md)}
+    .nav-links.open a{opacity:1}
+    .svc-grid{grid-template-columns:1fr}
+    .opt-grid{grid-template-columns:1fr}
+    .hero-stats{gap:20px}
+    .modal-head,.modal-body,.progress,.step-count{padding-inline:20px}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="BlastClean home">
+      <span class="dot" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c2-3 4-3 6 0M9 21c2-3 4-3 6 0M15 21c2-3 4-3 6 0"/><path d="M12 2v6M12 8l3 3M12 8l-3 3"/></svg>
+      </span>
+      Blast<b>Clean</b>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#why">Why Soft Wash</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service Area</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+13055550199" class="phone">(305) 555-0199</a>
+      <button class="btn" onclick="openModal()">Get Instant Quote</button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow on-dark">South Florida Pressure &amp; Soft Washing</span>
+      <h1>Transform your property in <span class="grad">one satisfying blast.</span></h1>
+      <p class="sub">Driveways, house exteriors, roofs &amp; pavers — restored to brand-new. Get a real per-square-foot price online and <strong>book in 60 seconds.</strong> No phone tag, no surprise quotes.</p>
+      <div class="hero-cta">
+        <button class="btn btn--lg" onclick="openModal()">Get Instant Quote &amp; Book →</button>
+        <a href="#compare" class="btn btn--ghost btn--lg">See the transformation</a>
+      </div>
+      <div class="hero-trust">
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Licensed &amp; Insured</span>
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Roof-Safe Soft Wash</span>
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> 100% Satisfaction Guarantee</span>
+      </div>
+      <div class="hero-stats">
+        <div><div class="n" data-count="1000">1,000+</div><div class="l">Properties cleaned</div></div>
+        <div><div class="n" data-count="4.9">4.9★</div><div class="l">Avg. rating</div></div>
+        <div><div class="n" data-count="60">60 sec</div><div class="l">To book online</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="slider" id="heroSlider">
+        <div class="layer dirty"><span class="stamp">Algae &amp; mold</span></div>
+        <div class="layer clean" id="heroClean"><span class="stamp" style="margin-left:auto">Like new</span></div>
+        <span class="lbl before">Before</span>
+        <span class="lbl after">After</span>
+        <div class="handle" id="heroHandle">
+          <div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+        </div>
+      </div>
+      <div class="hero-badge"><span class="star">★★★★★</span> Trusted by 1,000+ FL homes</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Instant Online Booking</span><span>Transparent $/Sq-Ft Pricing</span><span>Before &amp; After Gallery</span><span>Roof-Safe Soft Wash</span><span>Licensed &amp; Insured</span><span>Quarterly Curb-Appeal Plans</span>
+    <span>Instant Online Booking</span><span>Transparent $/Sq-Ft Pricing</span><span>Before &amp; After Gallery</span><span>Roof-Safe Soft Wash</span><span>Licensed &amp; Insured</span><span>Quarterly Curb-Appeal Plans</span>
+  </div>
+</div>
+
+<!-- WHY SOFT WASHING -->
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <span class="eyebrow">The Florida Problem</span>
+      <h2 style="font-size:clamp(2rem,5vw,3.2rem);margin:18px 0 14px">Humidity grows mold. <span class="lime">We make it disappear.</span></h2>
+      <p style="color:var(--muted);font-size:1.06rem;margin-bottom:26px">South Florida's heat and moisture turn surfaces into a buffet for black streaks, mildew, and algae. High-pressure blasting can wreck shingles and stucco — <strong>soft washing</strong> uses low-pressure, biodegradable solutions that kill organic growth at the root and keep it gone longer.</p>
+      <div class="pain-cards">
+        <div class="pain-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+          <div><h4>Black roof streaks</h4><p>Gloeocapsa magma bacteria feed on limestone shingles. Soft wash kills it without voiding your roof warranty.</p></div>
+        </div>
+        <div class="pain-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></span>
+          <div><h4>Green driveway slime</h4><p>Algae makes pavers slippery and dangerous. We restore traction and curb appeal in one visit.</p></div>
+        </div>
+        <div class="pain-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-1.25 2.5-1.25 3.75 0M9 22c1.25-1.25 2.5-1.25 3.75 0M16 22c1.25-1.25 2.5-1.25 3.75 0"/><path d="M12 2v9M9 5l3-3 3 3"/></svg></span>
+          <div><h4>Stucco &amp; siding mildew</h4><p>Mildew etches paint and lowers home value. Our low-pressure clean protects the surface underneath.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-callout reveal">
+      <h3>It comes back in <span class="grad">90 days.</span> Stay ahead of it.</h3>
+      <p>In our climate, organic growth re-establishes within a single season. A one-time clean looks great — but a quarterly plan keeps your property camera-ready year-round, for less per visit.</p>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Biodegradable, plant- &amp; pet-safe solutions</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Roof-warranty-safe low-pressure method</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> HOA-approved quarterly curb-appeal plans</li>
+      </ul>
+      <button class="btn btn--block" onclick="openModal()">Lock in my quarterly price</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we clean</span>
+      <h2>Upfront <span class="lime">per-square-foot</span> pricing.</h2>
+      <p>No "we'll call you with a number." Every service is priced by the square foot, right here. Measure once, book in seconds.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M9 8v12"/></svg></span>
+        <h3>Driveways &amp; Concrete</h3>
+        <p>Oil stains, tire marks, algae and rust lifted with surface-cleaner precision — no zebra striping.</p>
+        <div class="price"><span class="amt">$0.18</span><span class="unit">/ sq ft</span></div>
+      </article>
+      <article class="svc reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>
+        <h3>House Exterior</h3>
+        <p>Stucco, vinyl, brick &amp; Hardie board soft-washed to lift mildew without damaging paint.</p>
+        <div class="price"><span class="amt">$0.22</span><span class="unit">/ sq ft</span></div>
+      </article>
+      <article class="svc reveal">
+        <span class="tag">Roof-safe</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M4 11v3M20 11v3M3 14h18l-2 6H5z"/></svg></span>
+        <h3>Roof Soft Wash</h3>
+        <p>Low-pressure treatment kills black streaks &amp; algae — warranty-safe for shingle &amp; tile roofs.</p>
+        <div class="price"><span class="amt">$0.30</span><span class="unit">/ sq ft</span></div>
+      </article>
+      <article class="svc reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>
+        <h3>Pavers &amp; Patios</h3>
+        <p>Deep-clean, optional re-sanding &amp; seal to restore color and stop weed growth between joints.</p>
+        <div class="price"><span class="amt">$0.25</span><span class="unit">/ sq ft</span></div>
+      </article>
+    </div>
+    <p class="pricing-note reveal">Minimum service $149. Every booking includes a free spot-treatment touch-up if anything returns within 14 days.</p>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER COMPARE -->
+<section class="compare" id="compare">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow">The satisfying part</span>
+      <h2>Drag to reveal the <span class="lime">before &amp; after.</span></h2>
+      <p>Real results we deliver across South Florida driveways and roofs. Slide the handle either way.</p>
+    </div>
+    <div class="compare-stage reveal">
+      <div class="slider" id="bigSlider">
+        <div class="layer dirty"><span class="stamp">Before — algae &amp; black streaks</span></div>
+        <div class="layer clean" id="bigClean"><span class="stamp" style="margin-left:auto">After — BlastClean restored</span></div>
+        <span class="lbl before">Before</span>
+        <span class="lbl after">After</span>
+        <div class="handle" id="bigHandle">
+          <div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+        </div>
+      </div>
+      <p class="compare-hint">Every job is photographed <b>before &amp; after</b> and added to your customer gallery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING STRIP -->
+<section class="booking">
+  <div class="wrap">
+    <div class="booking-card reveal">
+      <div>
+        <span class="eyebrow on-dark">Instant quote &amp; booking</span>
+        <h2>Skip the phone tag. <span class="grad">Book online in 60 seconds.</span></h2>
+        <p>While other FL crews make you wait days for a callback, BlastClean gives you a real price and a confirmed date right now.</p>
+        <div class="booking-steps">
+          <div class="bs"><span class="num">1</span><div><strong>Pick your surface</strong><span>Driveway, house, roof or pavers</span></div></div>
+          <div class="bs"><span class="num">2</span><div><strong>Estimate the size</strong><span>Slide to your approximate square footage</span></div></div>
+          <div class="bs"><span class="num">3</span><div><strong>Choose a date</strong><span>See your instant per-sq-ft total</span></div></div>
+          <div class="bs"><span class="num">4</span><div><strong>Confirm contact</strong><span>We text confirmation in minutes</span></div></div>
+        </div>
+      </div>
+      <div class="booking-action">
+        <div class="big">Ready in 60 seconds</div>
+        <div class="small">No deposit. No obligation. Cancel free anytime.</div>
+        <button class="btn btn--lg btn--block" onclick="openModal()">Start my instant quote →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow">Simple pricing</span>
+      <h2>One-time clean or <span class="lime">stay clean all year.</span></h2>
+      <p>Per-job pricing is fully transparent. But in Florida, recurring plans save the most — because the mold always comes back.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>One-Time Clean</h3>
+        <p class="desc">Perfect for a refresh, a sale, or a special event.</p>
+        <div class="cost"><span class="v">$199</span><span class="p">avg. driveway</span></div>
+        <div class="save">Priced per sq ft — see your exact total instantly</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Any single surface</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Before &amp; after photos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 14-day touch-up guarantee</li>
+        </ul>
+        <button class="btn btn--teal btn--block" onclick="openModal()">Book one-time</button>
+      </div>
+
+      <div class="plan featured reveal">
+        <span class="ribbon">Most popular · Save 20%</span>
+        <h3>Quarterly Curb-Appeal</h3>
+        <p class="desc">We come every season so growth never gets a foothold.</p>
+        <div class="cost"><span class="v">$149</span><span class="p">/ visit · billed quarterly</span></div>
+        <div class="save">Saves ~$200/yr vs. one-time visits</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 4 cleans per year, auto-scheduled</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Priority booking + locked-in rate</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Free between-visit spot treatments</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Cancel anytime, no fees</li>
+        </ul>
+        <button class="btn btn--block" onclick="openModal()">Start quarterly plan</button>
+      </div>
+
+      <div class="plan reveal">
+        <h3>HOA &amp; Multi-Property</h3>
+        <p class="desc">Community-wide curb appeal with one simple contract.</p>
+        <div class="cost"><span class="v">Custom</span></div>
+        <div class="save">Volume pricing for 5+ homes or units</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Dedicated account manager</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Scheduled community rotations</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Consolidated billing &amp; COI on file</li>
+        </ul>
+        <button class="btn btn--teal btn--block" onclick="openModal()">Request HOA quote</button>
+      </div>
+    </div>
+    <p class="pricing-note reveal">All plans licensed &amp; insured · 100% satisfaction guarantee · No hidden trip or fuel fees.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow">Loved by neighbors</span>
+      <h2>1,000+ South Florida homes, <span class="lime">one happy crew.</span></h2>
+      <p>Real reviews from homeowners and HOA managers across Miami-Dade, Broward &amp; Palm Beach.</p>
+    </div>
+    <div class="rev-grid">
+      <article class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Booked online Sunday night, they were at my driveway Tuesday. The black streaks on my barrel-tile roof are completely gone and the warranty's intact. Worth every penny."</p>
+        <div class="who"><span class="av">DR</span><div><b>Daniela R.</b><span>Coral Gables · Roof Soft Wash</span></div></div>
+      </article>
+      <article class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Finally a company that just tells you the price. The instant quote matched the final bill exactly. Our HOA signed a quarterly contract for all 22 units."</p>
+        <div class="who"><span class="av">MK</span><div><b>Marcus K.</b><span>Weston · HOA Manager</span></div></div>
+      </article>
+      <article class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>"My pavers went from slimy green to looking brand new. The before/after photos they sent are unreal. Already on the quarterly plan so it stays that way."</p>
+        <div class="who"><span class="av">SL</span><div><b>Sofia L.</b><span>Fort Lauderdale · Pavers</span></div></div>
+      </article>
+    </div>
+    <div class="rev-summary reveal">
+      <span class="stars" style="font-size:1.4rem">★★★★★</span>
+      <span class="score">4.9 / 5</span>
+      <span style="color:var(--muted)">from 600+ verified reviews · 100% satisfaction guarantee</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="area" id="area">
+  <div class="wrap area-grid">
+    <div class="area-map reveal" aria-hidden="true">
+      <div class="pin" style="top:30%;left:55%"></div>
+      <div class="pin" style="top:48%;left:42%"></div>
+      <div class="pin" style="top:62%;left:60%"></div>
+      <div class="pin" style="top:72%;left:48%"></div>
+      <div class="label"><div class="big">South FL</div><div>We come to you</div></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Where we work</span>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);margin:18px 0 14px">Serving the <span class="lime">tri-county</span> coast.</h2>
+      <p style="color:var(--muted);font-size:1.06rem">From Miami-Dade up through Broward and into Palm Beach County. If you're in our zone, you'll see live availability the moment you start a quote.</p>
+      <div class="area-chips">
+        <span class="chip">Miami</span><span class="chip">Coral Gables</span><span class="chip">Doral</span><span class="chip">Aventura</span>
+        <span class="chip">Fort Lauderdale</span><span class="chip">Weston</span><span class="chip">Pembroke Pines</span><span class="chip">Boca Raton</span>
+        <span class="chip">Delray Beach</span><span class="chip">West Palm Beach</span><span class="chip">+ surrounding areas</span>
+      </div>
+      <div style="margin-top:28px"><button class="btn btn--teal btn--lg" onclick="openModal()">Check my availability</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow">Good questions</span>
+      <h2>Everything you want to know.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">Is soft washing safe for my roof and plants? <span class="pm">+</span></button>
+        <div class="faq-a"><p>Yes. Soft washing uses low pressure and biodegradable, plant- and pet-safe solutions. It's the method recommended by most shingle and tile manufacturers — high-pressure blasting can void roof warranties, which is why we never use it on roofs.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">How accurate is the instant online quote? <span class="pm">+</span></button>
+        <div class="faq-a"><p>Very. Our per-square-foot pricing means the estimate you get online is the price you pay. The only adjustments would be if your actual square footage differs significantly from what you entered — and we confirm before any work begins.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Why do I need a recurring plan? <span class="pm">+</span></button>
+        <div class="faq-a"><p>South Florida's humidity means algae, mold, and mildew typically return within 90 days. A quarterly plan keeps surfaces clean continuously, costs less per visit, and prevents the deep staining that makes one-time cleans more expensive over time.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Are you licensed and insured? <span class="pm">+</span></button>
+        <div class="faq-a"><p>Absolutely. BlastClean is fully licensed and carries general liability insurance. We're happy to provide a Certificate of Insurance (COI) for HOAs and property managers on request.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">What if I'm not satisfied? <span class="pm">+</span></button>
+        <div class="faq-a"><p>We back every job with a 100% satisfaction guarantee. If anything isn't right, we'll re-clean it free. And if growth returns within 14 days of a one-time service, we provide a complimentary spot treatment.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Do I need to be home for the service? <span class="pm">+</span></button>
+        <div class="faq-a"><p>No. As long as we have access to water and the areas being cleaned, you don't need to be present. We'll text you when we arrive and send before/after photos when we finish.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap reveal">
+    <span class="eyebrow on-dark">Don't wait for the mold to win</span>
+    <h2>Your property could look <span class="grad">brand new by this week.</span></h2>
+    <p>Get a transparent price and a confirmed date in under a minute. No phone calls, no waiting, no surprises.</p>
+    <button class="btn btn--lg" onclick="openModal()">Get my instant quote &amp; book →</button>
+    <div class="hero-trust">
+      <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> 1,000+ properties cleaned</span>
+      <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Licensed &amp; insured</span>
+      <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Satisfaction guaranteed</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand" style="color:#fff;margin-bottom:14px">
+          <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c2-3 4-3 6 0M9 21c2-3 4-3 6 0M15 21c2-3 4-3 6 0"/><path d="M12 2v6M12 8l3 3M12 8l-3 3"/></svg></span>
+          Blast<b style="color:var(--lime-bright)">Clean</b>
+        </a>
+        <p>Transparent, roof-safe pressure &amp; soft washing for South Florida. Instant online booking and quarterly curb-appeal plans.</p>
+        <p style="margin-top:12px"><a href="tel:+13055550199" style="color:var(--lime-bright);font-weight:600">(305) 555-0199</a></p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <a href="#services">Driveways &amp; Concrete</a>
+        <a href="#services">House Exterior</a>
+        <a href="#services">Roof Soft Wash</a>
+        <a href="#services">Pavers &amp; Patios</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#why">Why Soft Wash</a>
+        <a href="#pricing">Pricing &amp; Plans</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#area">Service Area</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h5>Get started</h5>
+        <a href="#" onclick="openModal();return false;">Instant Quote</a>
+        <a href="#" onclick="openModal();return false;">Book a Clean</a>
+        <a href="#" onclick="openModal();return false;">Quarterly Plan</a>
+        <a href="#" onclick="openModal();return false;">HOA Quote</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 BlastClean Exterior Cleaning LLC · Licensed &amp; Insured · Serving Miami-Dade, Broward &amp; Palm Beach</span>
+      <span>Privacy · Terms · 100% Satisfaction Guarantee</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Get your instant quote</h3>
+        <div class="sub">Real per-sq-ft price · book in 60 seconds</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    </div>
+    <div class="step-count" id="stepCount">Step 1 of 4</div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <div class="modal-body">
+
+      <!-- STEP 1: surface -->
+      <div class="step active" data-step="1">
+        <h4>What needs cleaning?</h4>
+        <div class="opt-grid" id="surfaceOpts">
+          <button class="opt" data-surface="Driveway" data-rate="0.18">
+            <span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M9 8v12"/></svg></span>
+            <span><b>Driveway</b><span>$0.18 / sq ft</span></span>
+          </button>
+          <button class="opt" data-surface="House Exterior" data-rate="0.22">
+            <span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+            <span><b>House Exterior</b><span>$0.22 / sq ft</span></span>
+          </button>
+          <button class="opt" data-surface="Roof Soft Wash" data-rate="0.30">
+            <span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 11v9h14v-9"/></svg></span>
+            <span><b>Roof Soft Wash</b><span>$0.30 / sq ft</span></span>
+          </button>
+          <button class="opt" data-surface="Pavers / Patio" data-rate="0.25">
+            <span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>
+            <span><b>Pavers / Patio</b><span>$0.25 / sq ft</span></span>
+          </button>
+        </div>
+        <div class="modal-nav">
+          <button class="btn btn--block" id="next1" onclick="goStep(2)" disabled style="opacity:.5">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: size -->
+      <div class="step" data-step="2">
+        <h4>Roughly how big is the area?</h4>
+        <div class="size-readout"><span class="v" id="sizeVal">800</span> <span class="u">square feet</span></div>
+        <input type="range" id="sizeRange" min="100" max="4000" step="50" value="800" oninput="updateSize()" />
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:8px">
+          <span>Small (100)</span><span>Large (4,000+)</span>
+        </div>
+        <div class="estimate">
+          <div class="lab">Your instant estimate</div>
+          <div class="amt" id="estimateVal">$144</div>
+          <div class="fine" id="estimateFine">Driveway · 800 sq ft · $0.18/sq ft (min. $149)</div>
+        </div>
+        <div class="modal-nav">
+          <button class="btn btn-back" onclick="goStep(1)">← Back</button>
+          <button class="btn" onclick="goStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: date -->
+      <div class="step" data-step="3">
+        <h4>When works for you?</h4>
+        <div class="field">
+          <label for="dateInput">Preferred date</label>
+          <input type="date" id="dateInput" />
+        </div>
+        <div class="field">
+          <label for="timeInput">Preferred window</label>
+          <select id="timeInput">
+            <option>Morning (8am – 12pm)</option>
+            <option>Afternoon (12pm – 4pm)</option>
+            <option>Late afternoon (4pm – 6pm)</option>
+            <option>Flexible — best available</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="freqInput">How often?</label>
+          <select id="freqInput">
+            <option value="one">One-time clean</option>
+            <option value="quarterly">Quarterly plan — save 20% 🌴</option>
+          </select>
+        </div>
+        <div class="modal-nav">
+          <button class="btn btn-back" onclick="goStep(2)">← Back</button>
+          <button class="btn" onclick="goStep(4)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: contact -->
+      <div class="step" data-step="4">
+        <h4>Where do we send confirmation?</h4>
+        <div class="field"><label for="nameInput">Full name</label><input type="text" id="nameInput" placeholder="Jordan Rivera" /></div>
+        <div class="field"><label for="phoneInput">Mobile (we text confirmation)</label><input type="tel" id="phoneInput" placeholder="(305) 555-0123" /></div>
+        <div class="field"><label for="emailInput">Email</label><input type="email" id="emailInput" placeholder="you@email.com" /></div>
+        <div class="field"><label for="addrInput">Service address</label><input type="text" id="addrInput" placeholder="123 Palm Ave, Miami, FL" /></div>
+        <div class="estimate" style="margin-bottom:4px">
+          <div class="lab">Estimated total</div>
+          <div class="amt" id="estimateVal2">$149</div>
+          <div class="fine" id="estimateFine2">No deposit due · final price confirmed before work</div>
+        </div>
+        <div class="modal-nav">
+          <button class="btn btn-back" onclick="goStep(3)">← Back</button>
+          <button class="btn" onclick="submitBooking()">Confirm booking →</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="step" data-step="5">
+        <div class="success">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h4>You're booked! 🎉</h4>
+          <p>Thanks, <span id="successName">friend</span>. We've reserved your spot and will text a confirmation shortly.</p>
+          <div class="recap" id="recap"></div>
+          <p style="font-size:.84rem">A BlastClean specialist will confirm details and finalize your exact price before any work begins.</p>
+          <button class="btn btn--block" onclick="closeModal()" style="margin-top:10px">Done</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Mobile nav ---------- */
+const burger=document.getElementById('burger');
+const navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+/* ---------- Before/After sliders ---------- */
+function makeSlider(rootId,cleanId,handleId){
+  const root=document.getElementById(rootId);
+  const clean=document.getElementById(cleanId);
+  const handle=document.getElementById(handleId);
+  let dragging=false;
+  function setPos(clientX){
+    const r=root.getBoundingClientRect();
+    let pct=((clientX-r.left)/r.width)*100;
+    pct=Math.max(2,Math.min(98,pct));
+    clean.style.clipPath=`inset(0 0 0 ${pct}%)`;
+    handle.style.left=pct+'%';
+  }
+  const start=e=>{dragging=true;setPos((e.touches?e.touches[0]:e).clientX);};
+  const move=e=>{if(!dragging)return;setPos((e.touches?e.touches[0]:e).clientX);};
+  const end=()=>dragging=false;
+  root.addEventListener('mousedown',start);
+  root.addEventListener('touchstart',start,{passive:true});
+  window.addEventListener('mousemove',move);
+  window.addEventListener('touchmove',move,{passive:true});
+  window.addEventListener('mouseup',end);
+  window.addEventListener('touchend',end);
+  /* gentle intro animation */
+  let p=50,dir=-1,steps=0;
+  const intro=setInterval(()=>{
+    p+=dir*0.8;steps++;
+    if(p<=35||p>=65)dir*=-1;
+    clean.style.clipPath=`inset(0 0 0 ${p}%)`;handle.style.left=p+'%';
+    if(steps>60){clearInterval(intro);clean.style.clipPath='inset(0 0 0 50%)';handle.style.left='50%';}
+  },30);
+  root.addEventListener('mousedown',()=>clearInterval(intro),{once:true});
+  root.addEventListener('touchstart',()=>clearInterval(intro),{once:true});
+}
+makeSlider('heroSlider','heroClean','heroHandle');
+makeSlider('bigSlider','bigClean','bigHandle');
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q');
+  const a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null;});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+
+/* ---------- Scroll reveal ---------- */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Count-up stats ---------- */
+const statObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=parseFloat(el.dataset.count);
+    const isDec=target%1!==0;let cur=0;
+    const step=target/45;
+    const suffix=el.textContent.replace(/[0-9.,]/g,'');
+    const t=setInterval(()=>{
+      cur+=step;
+      if(cur>=target){cur=target;clearInterval(t);}
+      el.textContent=(isDec?cur.toFixed(1):Math.floor(cur).toLocaleString())+suffix;
+    },22);
+    statObs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>statObs.observe(el));
+
+/* ---------- Booking modal ---------- */
+const modal=document.getElementById('modal');
+const state={surface:null,rate:0,size:800,freq:'one'};
+const MIN=149;
+
+function openModal(){modal.classList.add('show');document.body.style.overflow='hidden';goStep(1);}
+function closeModal(){modal.classList.remove('show');document.body.style.overflow='';}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))closeModal();});
+
+function goStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.querySelector(`.step[data-step="${n}"]`).classList.add('active');
+  const shown=Math.min(n,4);
+  document.getElementById('progressBar').style.width=(shown/4*100)+'%';
+  document.getElementById('stepCount').textContent= n<=4?`Step ${n} of 4`:'Confirmed';
+  if(n===2||n===4)updateSize();
+}
+
+document.querySelectorAll('#surfaceOpts .opt').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.querySelectorAll('#surfaceOpts .opt').forEach(o=>o.classList.remove('selected'));
+    opt.classList.add('selected');
+    state.surface=opt.dataset.surface;
+    state.rate=parseFloat(opt.dataset.rate);
+    const b=document.getElementById('next1');b.disabled=false;b.style.opacity=1;
+  });
+});
+
+function calc(){
+  let total=state.size*state.rate;
+  if(total<MIN)total=MIN;
+  if(state.freq==='quarterly')total=total*0.8;
+  return Math.round(total);
+}
+function updateSize(){
+  const r=document.getElementById('sizeRange');
+  state.size=parseInt(r.value,10);
+  const freqSel=document.getElementById('freqInput');
+  if(freqSel)state.freq=freqSel.value;
+  document.getElementById('sizeVal').textContent=state.size.toLocaleString();
+  const total=calc();
+  const raw=(state.size*state.rate);
+  document.getElementById('estimateVal').textContent='$'+total;
+  document.getElementById('estimateFine').textContent=
+    `${state.surface||'Surface'} · ${state.size.toLocaleString()} sq ft · $${state.rate.toFixed(2)}/sq ft${raw<MIN?' (min. $149)':''}`;
+  const e2=document.getElementById('estimateVal2');if(e2)e2.textContent='$'+total;
+}
+const freqInput=document.getElementById('freqInput');
+if(freqInput)freqInput.addEventListener('change',updateSize);
+
+/* default date = 3 days out */
+(function(){
+  const d=new Date();d.setDate(d.getDate()+3);
+  document.getElementById('dateInput').value=d.toISOString().split('T')[0];
+  document.getElementById('dateInput').min=new Date().toISOString().split('T')[0];
+})();
+
+function submitBooking(){
+  const name=document.getElementById('nameInput').value.trim();
+  const phone=document.getElementById('phoneInput').value.trim();
+  if(!name||!phone){alert('Please add your name and mobile number so we can confirm.');return;}
+  state.freq=document.getElementById('freqInput').value;
+  const total=calc();
+  document.getElementById('successName').textContent=name.split(' ')[0];
+  const date=document.getElementById('dateInput').value;
+  const win=document.getElementById('timeInput').value;
+  document.getElementById('recap').innerHTML=
+    `<div><span>Service</span><b>${state.surface}</b></div>`+
+    `<div><span>Area</span><b>${state.size.toLocaleString()} sq ft</b></div>`+
+    `<div><span>Plan</span><b>${state.freq==='quarterly'?'Quarterly (−20%)':'One-time'}</b></div>`+
+    `<div><span>Date</span><b>${date} · ${win.split(' ')[0]}</b></div>`+
+    `<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Estimated total</span><b style="color:var(--teal-700)">$${total}${state.freq==='quarterly'?' / visit':''}</b></div>`;
+  goStep(5);
+}
+window.openModal=openModal;window.closeModal=closeModal;window.goStep=goStep;
+window.updateSize=updateSize;window.submitBooking=submitBooking;
+</script>
+</body>
+</html>

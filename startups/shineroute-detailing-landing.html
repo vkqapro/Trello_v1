@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="ShineRoute — mobile auto & boat detailing that comes to your home or marina across Miami-Dade & Broward. Book online in 60 seconds. Transparent pricing. 500+ vehicles detailed." />
+<meta name="theme-color" content="#05070d" />
+<title>ShineRoute — Mobile Auto & Boat Detailing | Miami-Dade &amp; Broward</title>
+
+<!-- Open Graph -->
+<meta property="og:title" content="ShineRoute — We come to you. Book in 60 seconds." />
+<meta property="og:description" content="Mobile auto & boat detailing across Miami-Dade & Broward. Instant online booking, transparent pricing, 500+ vehicles detailed." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     ShineRoute — single-file landing page
+     Design system: dark + chrome + electric-blue
+     ============================================================ */
+  :root{
+    --bg:#05070d;
+    --bg-2:#0a0f1a;
+    --panel:#0e1421;
+    --panel-2:#121a2b;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --txt:#eef3fb;
+    --muted:#9aa6bd;
+    --muted-2:#6f7c95;
+    --blue:#1f9cff;
+    --blue-2:#0066ff;
+    --cyan:#5ad8ff;
+    --chrome:linear-gradient(180deg,#fdfdff 0%,#cfd6e4 38%,#8b95a8 60%,#eef2f8 100%);
+    --grad-blue:linear-gradient(135deg,#5ad8ff 0%,#1f9cff 45%,#0066ff 100%);
+    --glow:0 0 0 1px rgba(31,156,255,.35), 0 18px 60px -18px rgba(31,156,255,.55);
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow:0 30px 80px -30px rgba(0,0,0,.85);
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(31,156,255,.15), transparent 60%),
+      radial-gradient(900px 500px at 0% 10%, rgba(0,102,255,.12), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:'Space Grotesk', system-ui, -apple-system, sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Sora', sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:rgba(31,156,255,.4);color:#fff}
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Sora',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--cyan);
+    padding:7px 14px;border:1px solid var(--line-strong);border-radius:100px;
+    background:rgba(31,156,255,.06);
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+
+  .grad-text{background:var(--grad-blue);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .chrome-text{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    --pad:15px 26px;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:'Sora',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em;
+    padding:var(--pad);border-radius:100px;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease);
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn-primary{
+    color:#001225;background:var(--grad-blue);
+    box-shadow:0 14px 40px -12px rgba(31,156,255,.7), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 55px -14px rgba(31,156,255,.85), inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn-ghost{color:var(--txt);background:rgba(255,255,255,.04);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+  .btn-lg{--pad:18px 34px;font-size:17px}
+  .btn-block{width:100%}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:80;
+    transition:background .3s var(--ease), border-color .3s var(--ease), backdrop-filter .3s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{
+    background:rgba(5,7,13,.72);backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Sora',sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em}
+  .logo .mark{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:var(--grad-blue);box-shadow:0 8px 24px -8px rgba(31,156,255,.8);
+  }
+  .logo .mark svg{width:20px;height:20px}
+  .logo b{color:var(--txt)}
+  .logo span{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{color:var(--muted);font-size:15px;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--txt)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .menu-toggle{display:none;background:none;border:1px solid var(--line-strong);border-radius:10px;width:44px;height:44px;cursor:pointer;color:var(--txt)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:150px 0 70px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800;margin:22px 0 0}
+  .hero .lead{color:var(--muted);font-size:clamp(1.05rem,2.2vw,1.25rem);margin:22px 0 0;max-width:560px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;align-items:center}
+  .hero-trust .item{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14.5px;font-weight:500}
+  .hero-trust svg{width:18px;height:18px;color:var(--cyan);flex-shrink:0}
+
+  /* hero visual card */
+  .hero-card{
+    position:relative;border-radius:24px;padding:1px;
+    background:linear-gradient(150deg, rgba(90,216,255,.6), rgba(31,156,255,.1) 40%, rgba(255,255,255,.04));
+    box-shadow:var(--shadow);
+  }
+  .hero-card-inner{
+    border-radius:23px;background:
+      radial-gradient(120% 90% at 100% 0%, rgba(31,156,255,.16), transparent 55%),
+      linear-gradient(180deg,#0c1424,#070b14);
+    padding:26px;position:relative;overflow:hidden;
+  }
+  .hero-car{
+    height:200px;border-radius:16px;margin-bottom:20px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(70% 120% at 30% -10%, rgba(90,216,255,.35), transparent 60%),
+      linear-gradient(120deg,#101b30,#0a1220);
+    background-color:#0a1220;
+    display:grid;place-items:center;
+  }
+  .hero-car .shine{
+    position:absolute;top:-40%;left:-60%;width:60%;height:200%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:rotate(18deg);animation:sweep 4.5s var(--ease) infinite;
+  }
+  @keyframes sweep{0%{left:-60%}55%{left:140%}100%{left:140%}}
+  .hero-car svg{width:140px;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+  .booking-mini{display:grid;gap:12px}
+  .booking-mini .row{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px}
+  .booking-mini .row .l{display:flex;align-items:center;gap:11px;color:var(--muted);font-size:14px}
+  .booking-mini .row .l b{color:var(--txt);font-family:'Sora',sans-serif;font-weight:600}
+  .booking-mini .row .chip{font-size:12px;font-weight:700;color:var(--cyan);background:rgba(31,156,255,.12);padding:5px 10px;border-radius:8px;font-family:'Sora',sans-serif}
+  .booking-mini .stepdots{display:flex;gap:6px}
+  .booking-mini .stepdots i{width:22px;height:4px;border-radius:4px;background:var(--line-strong)}
+  .booking-mini .stepdots i.on{background:var(--grad-blue)}
+  .float-badge{
+    position:absolute;right:-14px;top:34px;background:#fff;color:#031022;border-radius:14px;
+    padding:11px 15px;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;
+    box-shadow:0 18px 40px -12px rgba(0,0,0,.6);display:flex;align-items:center;gap:8px;
+    animation:bob 3.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .float-badge .star{color:#ffb020}
+
+  /* ---------- Marquee / logos strip ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);margin-top:60px}
+  .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;padding-top:22px;padding-bottom:22px}
+  .strip .stat{display:flex;flex-direction:column}
+  .strip .stat b{font-family:'Sora',sans-serif;font-weight:800;font-size:1.7rem;line-height:1}
+  .strip .stat span{color:var(--muted);font-size:13.5px;margin-top:5px;letter-spacing:.02em}
+
+  /* ---------- Section shell ---------- */
+  section{position:relative}
+  .sec{padding:96px 0}
+  .sec-head{max-width:720px;margin:0 auto 56px;text-align:center}
+  .sec-head.left{margin-left:0;text-align:left}
+  .sec-head h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-top:18px}
+  .sec-head p{color:var(--muted);font-size:1.08rem;margin-top:16px}
+
+  /* ---------- Why / features ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feature{
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+  }
+  .feature:hover{transform:translateY(-6px);border-color:var(--line-strong);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .feature .ic{
+    width:50px;height:50px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
+    background:rgba(31,156,255,.1);border:1px solid rgba(31,156,255,.25);color:var(--cyan);
+  }
+  .feature .ic svg{width:24px;height:24px}
+  .feature h3{font-size:1.22rem;font-weight:700;margin-bottom:9px}
+  .feature p{color:var(--muted);font-size:15.5px}
+
+  /* ---------- Services ---------- */
+  .svc-tabs{display:inline-flex;gap:6px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:100px;margin:0 auto 42px}
+  .svc-tabs button{
+    font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--muted);
+    padding:11px 26px;border-radius:100px;border:none;background:transparent;cursor:pointer;transition:.25s var(--ease);
+  }
+  .svc-tabs button.active{color:#001225;background:var(--grad-blue);box-shadow:0 10px 24px -10px rgba(31,156,255,.7)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc-grid[hidden]{display:none}
+  .svc-card{
+    position:relative;background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column;
+    transition:transform .35s var(--ease),border-color .35s var(--ease);
+  }
+  .svc-card:hover{transform:translateY(-6px);border-color:var(--line-strong)}
+  .svc-card.featured{border-color:rgba(31,156,255,.5);box-shadow:var(--glow)}
+  .svc-card .tier{font-family:'Sora',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+  .svc-card h3{font-size:1.5rem;font-weight:800;margin:8px 0 4px}
+  .svc-card .price{font-family:'Sora',sans-serif;font-weight:800;font-size:2.1rem;margin:14px 0 2px}
+  .svc-card .price small{font-size:.95rem;font-weight:500;color:var(--muted)}
+  .svc-card .from{color:var(--muted-2);font-size:13px;margin-bottom:18px}
+  .svc-card ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:11px}
+  .svc-card li{display:flex;gap:11px;color:var(--muted);font-size:15px;align-items:flex-start}
+  .svc-card li svg{width:18px;height:18px;color:var(--cyan);flex-shrink:0;margin-top:3px}
+  .svc-card .btn{margin-top:auto}
+  .ribbon{position:absolute;top:18px;right:18px;background:var(--grad-blue);color:#001225;font-family:'Sora',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.05em;padding:6px 11px;border-radius:8px}
+
+  /* ---------- Booking flow steps ---------- */
+  .flow{position:relative}
+  .flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+  .flow-step{
+    position:relative;background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;
+  }
+  .flow-step .num{
+    font-family:'Sora',sans-serif;font-weight:800;font-size:15px;width:38px;height:38px;border-radius:11px;
+    display:grid;place-items:center;background:rgba(31,156,255,.12);border:1px solid rgba(31,156,255,.3);color:var(--cyan);margin-bottom:16px;
+  }
+  .flow-step h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+  .flow-step p{color:var(--muted);font-size:14.5px}
+  .flow-step .arrow{position:absolute;right:-16px;top:42px;color:var(--line-strong);z-index:2}
+  .flow-step .arrow svg{width:26px;height:26px}
+  .flow-edge{
+    margin-top:34px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;
+    background:linear-gradient(120deg,rgba(31,156,255,.1),rgba(0,102,255,.04));
+    border:1px solid rgba(31,156,255,.25);border-radius:var(--radius);padding:22px 26px;text-align:center;
+  }
+  .flow-edge b{font-family:'Sora',sans-serif;color:var(--txt)}
+  .flow-edge span{color:var(--muted);font-size:15px}
+
+  /* ---------- Pricing / Detail Plans ---------- */
+  .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{
+    position:relative;background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;display:flex;flex-direction:column;
+    transition:transform .35s var(--ease),border-color .35s var(--ease);
+  }
+  .plan:hover{transform:translateY(-6px)}
+  .plan.best{
+    border-color:rgba(31,156,255,.55);
+    background:linear-gradient(180deg,#0f1a2d,#0a1120);
+    box-shadow:var(--glow);transform:scale(1.02);
+  }
+  .plan.best:hover{transform:scale(1.02) translateY(-6px)}
+  .plan .pname{font-family:'Sora',sans-serif;font-weight:700;font-size:1.2rem}
+  .plan .pdesc{color:var(--muted);font-size:14px;margin-top:6px;min-height:40px}
+  .plan .pprice{font-family:'Sora',sans-serif;font-weight:800;font-size:2.6rem;margin:18px 0 2px;display:flex;align-items:baseline;gap:6px}
+  .plan .pprice span{font-size:1rem;font-weight:500;color:var(--muted)}
+  .plan .save{display:inline-block;font-family:'Sora',sans-serif;font-weight:700;font-size:12.5px;color:var(--cyan);background:rgba(31,156,255,.12);padding:5px 10px;border-radius:8px;margin-bottom:20px}
+  .plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+  .plan li{display:flex;gap:11px;color:var(--muted);font-size:15px;align-items:flex-start}
+  .plan li svg{width:18px;height:18px;color:var(--cyan);flex-shrink:0;margin-top:3px}
+  .plan .btn{margin-top:auto}
+  .ribbon-top{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad-blue);color:#001225;font-family:'Sora',sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;padding:6px 16px;border-radius:100px;white-space:nowrap}
+  .pricing-note{text-align:center;color:var(--muted-2);font-size:14px;margin-top:30px}
+
+  /* ---------- Reviews ---------- */
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px;
+  }
+  .review .stars{color:#ffb020;letter-spacing:2px;font-size:15px}
+  .review p{color:var(--txt);font-size:15.5px;line-height:1.65}
+  .review .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .review .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:700;color:#001225;background:var(--grad-blue)}
+  .review .who b{font-family:'Sora',sans-serif;font-weight:600;font-size:15px;display:block}
+  .review .who span{color:var(--muted-2);font-size:13px}
+  .rev-summary{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:40px;color:var(--muted)}
+  .rev-summary b{font-family:'Sora',sans-serif;font-size:1.4rem;color:var(--txt)}
+
+  /* ---------- Map / service area ---------- */
+  .map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .map-box{
+    position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(160deg,#0b1424,#070b14);aspect-ratio:4/3;
+  }
+  .map-box svg{width:100%;height:100%;display:block}
+  .map-pin{position:absolute;transform:translate(-50%,-50%);text-align:center}
+  .map-pin .ring{width:14px;height:14px;border-radius:50%;background:var(--cyan);margin:0 auto;box-shadow:0 0 0 6px rgba(90,216,255,.18);animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,216,255,.4)}70%{box-shadow:0 0 0 16px rgba(90,216,255,0)}100%{box-shadow:0 0 0 0 rgba(90,216,255,0)}}
+  .map-pin small{display:block;font-size:11px;color:var(--txt);margin-top:6px;font-weight:600;font-family:'Sora',sans-serif;white-space:nowrap}
+  .area-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .area-list .a{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:15px;padding:9px 0}
+  .area-list svg{width:16px;height:16px;color:var(--cyan)}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .faq-item{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);overflow:hidden;transition:border-color .3s}
+  .faq-item.open{border-color:var(--line-strong)}
+  .faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--txt);
+    font-family:'Sora',sans-serif;font-weight:600;font-size:1.05rem;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+  .faq-q .pm{flex-shrink:0;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(31,156,255,.12);color:var(--cyan);transition:transform .3s var(--ease)}
+  .faq-item.open .faq-q .pm{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+  .faq-a p{padding:0 24px 22px;color:var(--muted);font-size:15.5px}
+
+  /* ---------- Final CTA ---------- */
+  .final{
+    position:relative;border-radius:28px;padding:64px 40px;text-align:center;overflow:hidden;
+    background:
+      radial-gradient(120% 140% at 50% 0%, rgba(31,156,255,.28), transparent 55%),
+      linear-gradient(180deg,#0d1727,#070c16);
+    border:1px solid rgba(31,156,255,.3);box-shadow:var(--shadow);
+  }
+  .final h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
+  .final p{color:var(--muted);font-size:1.12rem;margin:18px auto 0;max-width:560px}
+  .final .btn{margin-top:32px}
+  .final .urg{margin-top:18px;color:var(--cyan);font-size:14px;font-weight:600;font-family:'Sora',sans-serif}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:90px;padding:54px 0 40px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+  .foot-grid h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:16px;font-weight:600}
+  .foot-grid a,.foot-grid p{color:var(--muted);font-size:14.5px;margin-bottom:11px;transition:color .2s}
+  .foot-grid a:hover{color:var(--txt)}
+  .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:46px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted-2);font-size:13.5px}
+
+  /* ---------- Booking Modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:200;background:rgba(3,5,10,.72);backdrop-filter:blur(8px);
+    display:none;align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto;
+  }
+  .modal-overlay.open{display:flex}
+  .modal{
+    width:100%;max-width:560px;margin:auto;background:linear-gradient(180deg,#0e1726,#0a0f1a);
+    border:1px solid var(--line-strong);border-radius:22px;box-shadow:var(--shadow);
+    animation:pop .4s var(--ease);position:relative;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+  .modal-head{padding:24px 26px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .modal-head h3{font-size:1.4rem;font-weight:800}
+  .modal-head p{color:var(--muted);font-size:14px;margin-top:5px}
+  .modal-close{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:20px;flex-shrink:0;transition:.2s}
+  .modal-close:hover{color:var(--txt);background:rgba(255,255,255,.1)}
+  .progress{padding:20px 26px 0}
+  .progress .bar{height:6px;background:var(--panel-2);border-radius:6px;overflow:hidden}
+  .progress .bar i{display:block;height:100%;width:25%;background:var(--grad-blue);border-radius:6px;transition:width .45s var(--ease)}
+  .progress .labels{display:flex;justify-content:space-between;margin-top:10px;font-size:11.5px;color:var(--muted-2);font-family:'Sora',sans-serif;font-weight:600;letter-spacing:.04em}
+  .progress .labels span.active{color:var(--cyan)}
+  .modal-body{padding:24px 26px 8px;min-height:230px}
+  .step{display:none;animation:fade .35s var(--ease)}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .step h4{font-size:1.1rem;font-weight:700;margin-bottom:16px}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{
+    text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:14px;
+    padding:16px;display:flex;gap:13px;align-items:center;transition:.22s var(--ease);font-family:inherit;color:var(--txt);width:100%;
+  }
+  .opt:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .opt.sel{border-color:var(--blue);background:rgba(31,156,255,.1);box-shadow:0 0 0 1px var(--blue)}
+  .opt .oi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(31,156,255,.12);color:var(--cyan);flex-shrink:0}
+  .opt .oi svg{width:22px;height:22px}
+  .opt .ot{display:flex;flex-direction:column}
+  .opt .ot b{font-family:'Sora',sans-serif;font-weight:600;font-size:15px}
+  .opt .ot span{color:var(--muted);font-size:13px}
+  .opt.full{grid-column:1/-1}
+  .opt .pr{margin-left:auto;font-family:'Sora',sans-serif;font-weight:700;color:var(--cyan);font-size:15px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;font-weight:500}
+  .field input,.field select,.field textarea{
+    width:100%;background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    padding:13px 14px;color:var(--txt);font-family:inherit;font-size:15px;transition:border-color .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,156,255,.15)}
+  .field .err{color:#ff6b6b;font-size:12.5px;margin-top:6px;display:none}
+  .field.invalid input,.field.invalid select{border-color:#ff6b6b}
+  .field.invalid .err{display:block}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .slot{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:12px 8px;text-align:center;font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--txt);transition:.2s}
+  .slot:hover{border-color:var(--line-strong)}
+  .slot.sel{border-color:var(--blue);background:rgba(31,156,255,.12);color:var(--cyan)}
+  .summary{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;display:grid;gap:9px}
+  .summary .sr{display:flex;justify-content:space-between;font-size:14px}
+  .summary .sr span{color:var(--muted)}
+  .summary .sr b{font-family:'Sora',sans-serif;font-weight:600}
+  .modal-foot{display:flex;gap:12px;padding:8px 26px 26px}
+  .modal-foot .btn{flex:1}
+  .confirm{text-align:center;padding:14px 0}
+  .confirm .check{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:rgba(31,156,255,.14);border:1px solid rgba(31,156,255,.4);animation:pop .5s var(--ease)}
+  .confirm .check svg{width:38px;height:38px;color:var(--cyan)}
+  .confirm h4{font-size:1.5rem;margin-bottom:10px}
+  .confirm p{color:var(--muted);font-size:15px}
+
+  /* ---------- Floating book button (mobile) ---------- */
+  .sticky-book{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:70;display:none;
+    box-shadow:0 18px 40px -10px rgba(31,156,255,.7);
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-d="1"]{transition-delay:.08s}
+  .reveal[data-d="2"]{transition-delay:.16s}
+  .reveal[data-d="3"]{transition-delay:.24s}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-car .shine,.float-badge,.map-pin .ring{animation:none}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:42px}
+    .hero{padding:130px 0 50px}
+    .why-grid,.svc-grid,.plans-grid,.rev-grid{grid-template-columns:1fr 1fr}
+    .flow-grid{grid-template-columns:1fr 1fr}
+    .flow-step .arrow{display:none}
+    .map-wrap{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .plan.best{transform:none}.plan.best:hover{transform:translateY(-6px)}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .nav-links{display:none}
+    .menu-toggle{display:grid;place-items:center}
+    .nav-cta .btn-ghost{display:none}
+    .why-grid,.svc-grid,.plans-grid,.rev-grid,.flow-grid,.foot-grid,.area-list,.opt-grid,.two{grid-template-columns:1fr}
+    .sec{padding:70px 0}
+    .strip .wrap{justify-content:space-between}
+    .strip .stat b{font-size:1.4rem}
+    .sticky-book{display:inline-flex}
+    .float-badge{right:8px;top:14px}
+    .final{padding:44px 22px}
+    .slots{grid-template-columns:repeat(3,1fr)}
+  }
+  /* mobile nav drawer */
+  .drawer{position:fixed;inset:0;z-index:90;background:rgba(5,7,13,.96);backdrop-filter:blur(10px);display:none;flex-direction:column;padding:90px 26px 40px;gap:8px}
+  .drawer.open{display:flex}
+  .drawer a{font-family:'Sora',sans-serif;font-weight:600;font-size:1.4rem;padding:14px 0;border-bottom:1px solid var(--line);color:var(--txt)}
+  .drawer .btn{margin-top:22px}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="ShineRoute home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 13l2-5a3 3 0 012.8-2h8.4A3 3 0 0119 8l2 5v5a1 1 0 01-1 1h-2a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-5z" fill="#001225"/><circle cx="7" cy="14.5" r="1.4" fill="#fff"/><circle cx="17" cy="14.5" r="1.4" fill="#fff"/></svg>
+      </span>
+      <div><b>Shine</b><span>Route</span></div>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#why">Why mobile</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Plans &amp; pricing</a>
+      <a href="#area">Service area</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+13055550199" class="btn btn-ghost">Call us</a>
+      <button class="btn btn-primary book-trigger" data-src="nav">Book now</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer">
+  <a href="#why" class="drawer-link">Why mobile</a>
+  <a href="#services" class="drawer-link">Services</a>
+  <a href="#how" class="drawer-link">How it works</a>
+  <a href="#pricing" class="drawer-link">Plans &amp; pricing</a>
+  <a href="#area" class="drawer-link">Service area</a>
+  <a href="#faq" class="drawer-link">FAQ</a>
+  <button class="btn btn-primary btn-lg btn-block book-trigger" data-src="drawer">Book in 60 seconds</button>
+</div>
+
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal"><span class="dot"></span> Miami-Dade &amp; Broward · We come to you</span>
+      <h1 class="reveal" data-d="1">Showroom shine —<br><span class="grad-text">at your driveway or dock.</span></h1>
+      <p class="lead reveal" data-d="2">Premium mobile auto &amp; boat detailing across South Florida. Pick a time, lock your price, and our team rolls up to your home or marina. <b style="color:var(--txt)">Book online in 60 seconds</b> — no phone tag, ever.</p>
+      <div class="hero-cta reveal" data-d="2">
+        <button class="btn btn-primary btn-lg book-trigger" data-src="hero">Book in 60 seconds →</button>
+        <a href="#pricing" class="btn btn-ghost btn-lg">See plans &amp; pricing</a>
+      </div>
+      <div class="hero-trust reveal" data-d="3">
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> 500+ cars &amp; boats detailed</div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg> Licensed &amp; insured</div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg> 100% satisfaction guarantee</div>
+      </div>
+    </div>
+
+    <div class="hero-card reveal" data-d="1">
+      <div class="hero-card-inner">
+        <div class="float-badge"><span class="star">★</span> 4.9 · 312 reviews</div>
+        <div class="hero-car">
+          <span class="shine" aria-hidden="true"></span>
+          <svg viewBox="0 0 200 80" fill="none" aria-hidden="true">
+            <path d="M14 56c0-3 2-5 5-5h6l10-16c2-3 5-5 9-5h44c5 0 9 2 12 6l11 15h28c8 0 16 3 22 8 3 2 4 4 4 7v3c0 3-2 5-5 5h-9a13 13 0 00-26 0H78a13 13 0 00-26 0H19c-3 0-5-2-5-5z" fill="url(#g)" stroke="#5ad8ff" stroke-width="1.5"/>
+            <path d="M48 35h40l8 12H42z" fill="#0a1220" opacity=".85"/>
+            <defs><linearGradient id="g" x1="0" y1="0" x2="200" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#1f9cff"/><stop offset="1" stop-color="#0066ff"/></linearGradient></defs>
+            <circle cx="65" cy="62" r="9" fill="#0a0f1a" stroke="#5ad8ff" stroke-width="2"/>
+            <circle cx="139" cy="62" r="9" fill="#0a0f1a" stroke="#5ad8ff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="booking-mini" aria-hidden="true">
+          <div class="row"><div class="l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5ad8ff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <b>Live availability</b></div><div class="chip">Sat 9:00 AM</div></div>
+          <div class="row"><div class="l">Service · <b>Full Detail — SUV</b></div><div class="chip">$189</div></div>
+          <div class="row"><div class="stepdots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="chip">Step 3 of 4</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- stats strip -->
+  <div class="strip">
+    <div class="wrap">
+      <div class="stat reveal"><b class="grad-text">500+</b><span>Cars &amp; boats detailed</span></div>
+      <div class="stat reveal" data-d="1"><b class="grad-text">4.9★</b><span>Average rating</span></div>
+      <div class="stat reveal" data-d="1"><b class="grad-text">60 sec</b><span>To book online</span></div>
+      <div class="stat reveal" data-d="2"><b class="grad-text">2</b><span>Counties covered</span></div>
+      <div class="stat reveal" data-d="2"><b class="grad-text">$0</b><span>Travel fee in zone</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY MOBILE ============ -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Why mobile detailing</span>
+      <h2>Your time is the luxury. <span class="chrome-text">We protect it.</span></h2>
+      <p>Skip the drive, the drop-off, and the waiting room. Our fully-equipped van brings water, power, and pro-grade products straight to your driveway or slip.</p>
+    </div>
+    <div class="why-grid">
+      <div class="feature reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-7h14l2 7v6H3z"/><path d="M3 18v2M21 18v2"/><circle cx="7.5" cy="13" r="1.5"/></svg></div>
+        <h3>We come to you</h3>
+        <p>Home, office, condo, or marina — we set up on-site and you carry on with your day. Zero errands, zero downtime.</p>
+      </div>
+      <div class="feature reveal" data-d="1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <h3>Instant online booking</h3>
+        <p>While 70% of Florida detailers still make you call and wait, you book ShineRoute in seconds with real-time slots and locked-in pricing.</p>
+      </div>
+      <div class="feature reveal" data-d="2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div>
+        <h3>Transparent pricing</h3>
+        <p>The price you see is the price you pay. No surprise add-ons, no upsell pressure at the door — ever.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v6c0 2 4 4 9 4s9-2 9-4V7"/></svg></div>
+        <h3>Pro-grade results</h3>
+        <p>Ceramic-infused sealants, pH-neutral foam, steam interiors and salt-flush boat care. Detail-shop quality, valet convenience.</p>
+      </div>
+      <div class="feature reveal" data-d="1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Licensed &amp; insured</h3>
+        <p>Vetted, uniformed technicians and full liability coverage on every job. Your vehicle and property are protected.</p>
+      </div>
+      <div class="feature reveal" data-d="2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.2-8.6"/><path d="M21 4v5h-5"/></svg></div>
+        <h3>Set-and-forget plans</h3>
+        <p>Subscribe to a monthly Detail Plan and keep that just-detailed glow year-round — auto-scheduled, member pricing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services" style="background:linear-gradient(180deg,transparent,rgba(255,255,255,.015),transparent)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Services &amp; tiers</span>
+      <h2>Cars on land. <span class="grad-text">Boats at the dock.</span></h2>
+      <p>Three clear tiers for every vehicle. Toggle below — every package can be booked online right now.</p>
+    </div>
+
+    <div style="text-align:center" class="reveal">
+      <div class="svc-tabs" role="tablist">
+        <button class="active" id="tab-auto" role="tab" aria-selected="true" onclick="switchSvc('auto')">🚗 Auto detailing</button>
+        <button id="tab-boat" role="tab" aria-selected="false" onclick="switchSvc('boat')">🛥️ Boat detailing</button>
+      </div>
+    </div>
+
+    <!-- AUTO -->
+    <div class="svc-grid" id="svc-auto">
+      <div class="svc-card reveal">
+        <div class="tier">Essential</div>
+        <h3>Express Shine</h3>
+        <div class="price">$79<small> / sedan</small></div>
+        <div class="from">SUV &amp; truck from $99</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Hand foam wash &amp; dry</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Wheels, tires &amp; shine</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Interior vacuum &amp; wipe-down</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Glass &amp; spray sealant</li>
+        </ul>
+        <button class="btn btn-ghost btn-block book-trigger" data-src="svc-express" data-vehicle="car" data-service="express">Book Express</button>
+      </div>
+      <div class="svc-card featured reveal" data-d="1">
+        <div class="ribbon">Most booked</div>
+        <div class="tier">Most popular</div>
+        <h3>Full Detail</h3>
+        <div class="price">$169<small> / sedan</small></div>
+        <div class="from">SUV from $189 · truck from $209</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Everything in Express</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Clay bar &amp; spray ceramic sealant</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Steam-clean seats &amp; carpets</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Leather condition &amp; trim dressing</li>
+        </ul>
+        <button class="btn btn-primary btn-block book-trigger" data-src="svc-full" data-vehicle="car" data-service="full">Book Full Detail</button>
+      </div>
+      <div class="svc-card reveal" data-d="2">
+        <div class="tier">Premium</div>
+        <h3>Ceramic Pro</h3>
+        <div class="price">$449<small> / vehicle</small></div>
+        <div class="from">Multi-year paint protection</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Full paint decontamination</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Single-stage gloss correction</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> 9H ceramic coating</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Full interior detail included</li>
+        </ul>
+        <button class="btn btn-ghost btn-block book-trigger" data-src="svc-ceramic" data-vehicle="car" data-service="ceramic">Book Ceramic Pro</button>
+      </div>
+    </div>
+
+    <!-- BOAT -->
+    <div class="svc-grid" id="svc-boat" hidden>
+      <div class="svc-card reveal">
+        <div class="tier">Essential</div>
+        <h3>Deck Refresh</h3>
+        <div class="price">$10<small> / ft</small></div>
+        <div class="from">Up to 25 ft · min $199</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Salt-flush exterior wash</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Deck &amp; non-skid scrub</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Vinyl seat wipe-down</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Chrome &amp; rail polish</li>
+        </ul>
+        <button class="btn btn-ghost btn-block book-trigger" data-src="svc-deck" data-vehicle="boat" data-service="deck">Book Deck Refresh</button>
+      </div>
+      <div class="svc-card featured reveal" data-d="1">
+        <div class="ribbon">Captain's choice</div>
+        <div class="tier">Most popular</div>
+        <h3>Full Marine Detail</h3>
+        <div class="price">$22<small> / ft</small></div>
+        <div class="from">Up to 40 ft · min $399</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Everything in Deck Refresh</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Hull oxidation removal &amp; wax</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Interior cabin &amp; head detail</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Vinyl UV protectant</li>
+        </ul>
+        <button class="btn btn-primary btn-block book-trigger" data-src="svc-marine" data-vehicle="boat" data-service="marine">Book Marine Detail</button>
+      </div>
+      <div class="svc-card reveal" data-d="2">
+        <div class="tier">Premium</div>
+        <h3>Gelcoat Ceramic</h3>
+        <div class="price">$38<small> / ft</small></div>
+        <div class="from">Season-long marine protection</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Multi-stage gelcoat correction</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Marine-grade ceramic coating</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Metal &amp; isinglass restoration</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Full cabin detail included</li>
+        </ul>
+        <button class="btn btn-ghost btn-block book-trigger" data-src="svc-gelcoat" data-vehicle="boat" data-service="gelcoat">Book Gelcoat Ceramic</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING FLOW ============ -->
+<section class="sec flow" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span> The ShineRoute edge</span>
+      <h2>Booked in 4 taps. <span class="grad-text">No phone tag.</span></h2>
+      <p>Most South Florida detailers still make you call, leave a voicemail, and wait for a callback. We built the opposite.</p>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-step reveal">
+        <div class="num">1</div>
+        <h3>Pick your vehicle</h3>
+        <p>Car, truck, SUV or boat — tell us what we're making shine.</p>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="flow-step reveal" data-d="1">
+        <div class="num">2</div>
+        <h3>Choose a service</h3>
+        <p>Transparent tiers and prices. What you pick is what you pay.</p>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="flow-step reveal" data-d="2">
+        <div class="num">3</div>
+        <h3>Lock a time</h3>
+        <p>Real-time availability. Grab the slot that fits your week.</p>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="flow-step reveal" data-d="3">
+        <div class="num">4</div>
+        <h3>We roll up</h3>
+        <p>Confirmation instantly. Our van arrives on time, fully equipped.</p>
+      </div>
+    </div>
+    <div class="flow-edge reveal">
+      <span><b>70%+ of Florida competitors</b> only take phone calls. ShineRoute confirms your appointment in under a minute — day or night.</span>
+      <button class="btn btn-primary book-trigger" data-src="flow">Try it now →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING / PLANS ============ -->
+<section class="sec" id="pricing" style="background:linear-gradient(180deg,transparent,rgba(255,255,255,.015),transparent)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Detail Plans · monthly membership</span>
+      <h2>Always camera-ready. <span class="chrome-text">For less.</span></h2>
+      <p>One-time details start at $79. But members who join a monthly Detail Plan save up to 30%, skip the line, and never think about it again.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan reveal">
+        <div class="pname">Fresh</div>
+        <div class="pdesc">A monthly maintenance wash to keep it sharp between deep details.</div>
+        <div class="pprice">$59<span>/mo</span></div>
+        <span class="save">Save 25% vs one-time</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> 1 Express Shine / month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Auto-scheduled, skip anytime</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Member-only add-on pricing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> No contract — cancel anytime</li>
+        </ul>
+        <button class="btn btn-ghost btn-block book-trigger" data-src="plan-fresh" data-service="plan-fresh">Start Fresh plan</button>
+      </div>
+      <div class="plan best reveal" data-d="1">
+        <div class="ribbon-top">★ Best value · most members</div>
+        <div class="pname">Showroom</div>
+        <div class="pdesc">A full detail every month so it always looks like the day you drove it home.</div>
+        <div class="pprice">$129<span>/mo</span></div>
+        <span class="save">Save 30% vs one-time</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> 1 Full Detail / month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Priority booking — front of line</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Free interior steam top-up</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> 15% off ceramic upgrades</li>
+        </ul>
+        <button class="btn btn-primary btn-block book-trigger" data-src="plan-showroom" data-service="plan-showroom">Start Showroom plan</button>
+      </div>
+      <div class="plan reveal" data-d="2">
+        <div class="pname">Marina</div>
+        <div class="pdesc">Monthly salt-flush and care that keeps your boat protected all season.</div>
+        <div class="pprice">$199<span>/mo</span></div>
+        <span class="save">For boats up to 30 ft</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> 1 Deck Refresh + salt-flush / mo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Quarterly hull wax included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Dockside, on your schedule</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Priority storm-prep slots</li>
+        </ul>
+        <button class="btn btn-ghost btn-block book-trigger" data-src="plan-marina" data-service="plan-marina">Start Marina plan</button>
+      </div>
+    </div>
+    <p class="pricing-note">All prices include travel within Miami-Dade &amp; Broward service zones · No hidden fees · Satisfaction guaranteed or we re-detail free.</p>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Reviews</span>
+      <h2>South Florida <span class="grad-text">keeps coming back.</span></h2>
+    </div>
+    <div class="rev-summary reveal">
+      <span style="color:#ffb020;font-size:1.3rem;letter-spacing:2px">★★★★★</span>
+      <b>4.9 / 5</b> <span>from 312 verified reviews</span>
+    </div>
+    <div class="rev-grid">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Booked at 11pm from my couch, they showed up Saturday morning at my Brickell condo. My Tesla looked better than the day I bought it. The online booking alone wins my loyalty."</p>
+        <div class="who"><div class="av">DM</div><div><b>Daniel M.</b><span>Brickell, Miami</span></div></div>
+      </div>
+      <div class="review reveal" data-d="1">
+        <div class="stars">★★★★★</div>
+        <p>"They came right to my slip at Las Olas Marina and detailed my 32' center console. No more hauling it anywhere. The Marina plan is a no-brainer for boat owners."</p>
+        <div class="who"><div class="av">RC</div><div><b>Rosa C.</b><span>Fort Lauderdale</span></div></div>
+      </div>
+      <div class="review reveal" data-d="2">
+        <div class="stars">★★★★★</div>
+        <p>"Transparent pricing is what sold me — no surprise charges at the door like the last guys. The Showroom plan keeps both our SUVs spotless. Worth every penny."</p>
+        <div class="who"><div class="av">JT</div><div><b>Jamal T.</b><span>Aventura</span></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Ceramic Pro package was flawless and the tech was professional and on time. Finally a detailer that respects my schedule. Highly recommend."</p>
+        <div class="who"><div class="av">SL</div><div><b>Sophia L.</b><span>Coral Gables</span></div></div>
+      </div>
+      <div class="review reveal" data-d="1">
+        <div class="stars">★★★★★</div>
+        <p>"I run a small fleet and ShineRoute's subscription keeps every van looking sharp. Auto-scheduled, instant confirmations, zero phone calls. Game changer."</p>
+        <div class="who"><div class="av">AK</div><div><b>Andre K.</b><span>Hollywood</span></div></div>
+      </div>
+      <div class="review reveal" data-d="2">
+        <div class="stars">★★★★★</div>
+        <p>"Quick, easy, and the results speak for themselves. The salt-flush after every charter saved my upholstery. The whole team is fantastic."</p>
+        <div class="who"><div class="av">MV</div><div><b>Maria V.</b><span>Key Biscayne</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREA ============ -->
+<section class="sec" id="area" style="background:linear-gradient(180deg,transparent,rgba(255,255,255,.015),transparent)">
+  <div class="wrap map-wrap">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"></span> Service area</span>
+      <h2 style="font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-top:18px">Covering all of <span class="grad-text">Miami-Dade &amp; Broward.</span></h2>
+      <p style="color:var(--muted);margin-top:16px">From Aventura to Coral Gables, Brickell to Fort Lauderdale, and every marina in between — if you're in the zone, travel is always free.</p>
+      <div class="area-list">
+        <div class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Miami &amp; Brickell</div>
+        <div class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Fort Lauderdale</div>
+        <div class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Aventura &amp; Sunny Isles</div>
+        <div class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Coral Gables &amp; Pinecrest</div>
+        <div class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Hollywood &amp; Hallandale</div>
+        <div class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Key Biscayne &amp; marinas</div>
+      </div>
+      <button class="btn btn-primary btn-lg book-trigger" data-src="area" style="margin-top:28px">Check my address &amp; book</button>
+    </div>
+    <div class="map-box reveal" data-d="1" aria-label="Map of ShineRoute service area covering Miami-Dade and Broward counties">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13203a"/><stop offset="1" stop-color="#0c1424"/></linearGradient>
+          <linearGradient id="zone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(90,216,255,.28)"/><stop offset="1" stop-color="rgba(31,156,255,.1)"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="#081020"/>
+        <!-- ocean -->
+        <rect x="300" width="100" height="300" fill="#06101f"/>
+        <!-- land mass -->
+        <path d="M0 0 H300 C300 60 285 90 290 140 C294 190 280 230 300 300 H0 Z" fill="url(#land)"/>
+        <!-- service zone outline (Broward top, Miami-Dade bottom) -->
+        <path d="M40 30 H280 C282 90 270 120 276 160 H40 Z" fill="url(#zone)" stroke="#5ad8ff" stroke-width="1.5" stroke-dasharray="5 4" opacity=".9"/>
+        <path d="M40 165 H276 C272 210 260 250 280 275 H40 Z" fill="url(#zone)" stroke="#1f9cff" stroke-width="1.5" stroke-dasharray="5 4" opacity=".9"/>
+        <!-- coastline -->
+        <path d="M290 0 C292 60 278 95 284 150 C289 200 274 240 292 300" fill="none" stroke="rgba(90,216,255,.5)" stroke-width="2"/>
+        <!-- roads -->
+        <path d="M120 0 V300 M0 150 H300 M210 0 V300" stroke="rgba(255,255,255,.06)" stroke-width="1.5"/>
+        <text x="60" y="55" fill="rgba(238,243,251,.55)" font-family="Sora,sans-serif" font-size="13" font-weight="700">BROWARD</text>
+        <text x="60" y="200" fill="rgba(238,243,251,.55)" font-family="Sora,sans-serif" font-size="13" font-weight="700">MIAMI-DADE</text>
+      </svg>
+      <div class="map-pin" style="left:62%;top:24%"><div class="ring"></div><small>Fort Lauderdale</small></div>
+      <div class="map-pin" style="left:55%;top:50%"><div class="ring"></div><small>Aventura</small></div>
+      <div class="map-pin" style="left:60%;top:72%"><div class="ring"></div><small>Miami / Brickell</small></div>
+      <div class="map-pin" style="left:40%;top:85%"><div class="ring"></div><small>Coral Gables</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span> FAQ</span>
+      <h2>Good questions, <span class="chrome-text">straight answers.</span></h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Do I really not have to be there?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Correct. As long as we can access your vehicle or boat and there's a water source nearby (we carry our own too), you can be at work, at the gym, or asleep. We send before/after photos and an instant completion notification.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">What do you need on-site?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Just a parking spot or your boat slip. Our van is self-contained with water and power, though we're happy to tap a spigot or outlet if available. We'll confirm any specifics when you book.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How is the price decided — any surprises?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Zero surprises. The price you see and confirm online is exactly what you pay. Boat pricing is per-foot and shown upfront. Add-ons (pet hair, heavy oxidation) are always opt-in and priced transparently before we start.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How do the monthly Detail Plans work?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Pick a plan, we auto-schedule your recurring service, and you're billed monthly at member pricing (up to 30% off one-time rates). You can skip, reschedule, or cancel anytime — no contracts, no cancellation fees.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Are you licensed and insured?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Yes. ShineRoute is fully licensed and carries comprehensive liability insurance. Every technician is background-checked, trained, and uniformed. Your vehicle and property are protected on every visit.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">What if I'm not happy with the result?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Our 100% satisfaction guarantee: if anything isn't right, tell us within 24 hours and we'll come back and re-detail the area free of charge. No questions, no hassle.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How far in advance should I book?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Slots fill fast — especially weekends. We recommend booking a few days out, but same-day and next-day openings do appear in real time online. Detail Plan members get priority, front-of-line scheduling.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="final reveal">
+      <span class="eyebrow"><span class="dot"></span> Slots fill fast this week</span>
+      <h2 style="margin-top:18px">Your shine is <span class="grad-text">60 seconds away.</span></h2>
+      <p>Lock in your spot, your price, and your time — then forget about it. We'll roll up and make it gleam.</p>
+      <button class="btn btn-primary btn-lg book-trigger" data-src="final">Book my detail now →</button>
+      <div class="urg">⚡ Only a few weekend slots left across Miami-Dade &amp; Broward</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:16px">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13l2-5a3 3 0 012.8-2h8.4A3 3 0 0119 8l2 5v5a1 1 0 01-1 1h-2a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-5z" fill="#001225"/><circle cx="7" cy="14.5" r="1.4" fill="#fff"/><circle cx="17" cy="14.5" r="1.4" fill="#fff"/></svg></span>
+          <div><b>Shine</b><span>Route</span></div>
+        </a>
+        <p style="max-width:300px">Mobile auto &amp; boat detailing that comes to you across Miami-Dade &amp; Broward. Book online in 60 seconds.</p>
+        <p style="margin-top:10px;color:var(--cyan)">★ 4.9 · 500+ vehicles detailed · Licensed &amp; insured</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">Auto detailing</a>
+        <a href="#services">Boat detailing</a>
+        <a href="#services">Ceramic coating</a>
+        <a href="#pricing">Detail Plans</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#why">Why mobile</a>
+        <a href="#how">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#area">Service area</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <a href="tel:+13055550199">(305) 555-0199</a>
+        <a href="mailto:hello@shineroute.com">hello@shineroute.com</a>
+        <p>Mon–Sat · 7AM–7PM</p>
+        <button class="btn btn-primary book-trigger" data-src="footer" style="margin-top:8px">Book now</button>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ShineRoute Detailing LLC · Miami-Dade &amp; Broward, FL</span>
+      <span>Privacy · Terms · Satisfaction Guarantee</span>
+    </div>
+  </div>
+</footer>
+
+<!-- sticky mobile book -->
+<button class="btn btn-primary btn-lg sticky-book book-trigger" data-src="sticky">Book in 60 seconds →</button>
+
+<!-- ============ BOOKING MODAL ============ -->
+<div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Book your detail</h3>
+        <p id="modalSub">Takes about 60 seconds — no phone call needed.</p>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close booking">×</button>
+    </div>
+
+    <div class="progress" id="progressWrap">
+      <div class="bar"><i id="progressBar"></i></div>
+      <div class="labels">
+        <span class="active" data-pl="1">Vehicle</span>
+        <span data-pl="2">Service</span>
+        <span data-pl="3">Date &amp; time</span>
+        <span data-pl="4">Contact</span>
+      </div>
+    </div>
+
+    <form id="bookingForm" novalidate>
+      <div class="modal-body">
+
+        <!-- STEP 1: VEHICLE -->
+        <div class="step active" data-step="1">
+          <h4>What are we detailing?</h4>
+          <div class="opt-grid">
+            <button type="button" class="opt" data-group="vehicle" data-value="Car / Sedan">
+              <span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l2-5h14l2 5v5H3z"/><circle cx="7" cy="15" r="1.5"/><circle cx="17" cy="15" r="1.5"/></svg></span>
+              <span class="ot"><b>Car / Sedan</b><span>Coupes &amp; sedans</span></span>
+            </button>
+            <button type="button" class="opt" data-group="vehicle" data-value="SUV / Truck">
+              <span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 13l2-6h16l2 6v5H2z"/><circle cx="6.5" cy="15" r="1.5"/><circle cx="17.5" cy="15" r="1.5"/></svg></span>
+              <span class="ot"><b>SUV / Truck</b><span>Larger vehicles</span></span>
+            </button>
+            <button type="button" class="opt" data-group="vehicle" data-value="Boat (up to 30ft)">
+              <span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14h18l-2 5H5z"/><path d="M6 14V6l9 3-9 5z"/></svg></span>
+              <span class="ot"><b>Boat · up to 30ft</b><span>Center console, bowrider</span></span>
+            </button>
+            <button type="button" class="opt" data-group="vehicle" data-value="Boat (30ft+)">
+              <span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 15h20l-2 4H4z"/><path d="M5 15V5l11 4-11 6z"/></svg></span>
+              <span class="ot"><b>Boat · 30ft+</b><span>Yachts &amp; cruisers</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: SERVICE -->
+        <div class="step" data-step="2">
+          <h4>Choose your package</h4>
+          <div class="opt-grid" id="serviceList"><!-- injected by JS --></div>
+        </div>
+
+        <!-- STEP 3: DATE + TIME -->
+        <div class="step" data-step="3">
+          <h4>Pick a date &amp; time</h4>
+          <div class="field" id="dateField">
+            <label for="bkDate">Preferred date</label>
+            <input type="date" id="bkDate" name="date" />
+            <div class="err">Please choose a date.</div>
+          </div>
+          <div class="field" id="slotField">
+            <label>Available time slots <span style="color:var(--cyan)">· live</span></label>
+            <div class="slots">
+              <button type="button" class="slot" data-group="time" data-value="8:00 AM">8:00 AM</button>
+              <button type="button" class="slot" data-group="time" data-value="9:30 AM">9:30 AM</button>
+              <button type="button" class="slot" data-group="time" data-value="11:00 AM">11:00 AM</button>
+              <button type="button" class="slot" data-group="time" data-value="1:00 PM">1:00 PM</button>
+              <button type="button" class="slot" data-group="time" data-value="2:30 PM">2:30 PM</button>
+              <button type="button" class="slot" data-group="time" data-value="4:00 PM">4:00 PM</button>
+            </div>
+            <div class="err">Please select a time slot.</div>
+          </div>
+        </div>
+
+        <!-- STEP 4: CONTACT -->
+        <div class="step" data-step="4">
+          <h4>Where should we roll up?</h4>
+          <div class="summary" id="summaryBox"><!-- injected --></div>
+          <div class="two">
+            <div class="field" id="nameField">
+              <label for="bkName">Full name</label>
+              <input type="text" id="bkName" name="name" placeholder="Jordan Rivera" autocomplete="name" />
+              <div class="err">Please enter your name.</div>
+            </div>
+            <div class="field" id="phoneField">
+              <label for="bkPhone">Mobile phone</label>
+              <input type="tel" id="bkPhone" name="phone" placeholder="(305) 555-0123" autocomplete="tel" />
+              <div class="err">Enter a valid phone number.</div>
+            </div>
+          </div>
+          <div class="field" id="emailField">
+            <label for="bkEmail">Email</label>
+            <input type="email" id="bkEmail" name="email" placeholder="you@email.com" autocomplete="email" />
+            <div class="err">Enter a valid email.</div>
+          </div>
+          <div class="field" id="addrField">
+            <label for="bkAddr">Service address or marina / slip</label>
+            <input type="text" id="bkAddr" name="address" placeholder="123 Ocean Dr, Miami Beach — or Slip B12, Las Olas Marina" autocomplete="street-address" />
+            <div class="err">Please tell us where to go.</div>
+          </div>
+        </div>
+
+        <!-- CONFIRMATION -->
+        <div class="step" data-step="5">
+          <div class="confirm">
+            <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 13l5 5L20 6"/></svg></div>
+            <h4>You're booked! 🎉</h4>
+            <p id="confirmText">A confirmation is on its way. Our team will roll up right on time — no phone tag required.</p>
+            <div class="summary" id="confirmSummary" style="margin-top:20px;text-align:left"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-foot" id="modalFoot">
+        <button type="button" class="btn btn-ghost" id="backBtn" style="display:none">← Back</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Continue →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Scroll reveal ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- Nav scrolled state ---------- */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 16); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- Mobile drawer ---------- */
+  var drawer = document.getElementById('drawer');
+  var menuToggle = document.getElementById('menuToggle');
+  function toggleDrawer(force){
+    var open = force !== undefined ? force : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuToggle.addEventListener('click', function(){ toggleDrawer(); });
+  document.querySelectorAll('.drawer-link').forEach(function(a){ a.addEventListener('click', function(){ toggleDrawer(false); }); });
+
+  /* ---------- Services tab toggle ---------- */
+  window.switchSvc = function(which){
+    document.getElementById('svc-auto').hidden = which !== 'auto';
+    document.getElementById('svc-boat').hidden = which !== 'boat';
+    document.getElementById('tab-auto').classList.toggle('active', which==='auto');
+    document.getElementById('tab-boat').classList.toggle('active', which==='boat');
+    document.getElementById('tab-auto').setAttribute('aria-selected', which==='auto');
+    document.getElementById('tab-boat').setAttribute('aria-selected', which==='boat');
+  };
+
+  /* ============================================================
+     BOOKING MODAL
+     ============================================================ */
+  var modal = document.getElementById('bookingModal');
+  var form = document.getElementById('bookingForm');
+  var nextBtn = document.getElementById('nextBtn');
+  var backBtn = document.getElementById('backBtn');
+  var progressBar = document.getElementById('progressBar');
+  var modalSub = document.getElementById('modalSub');
+  var current = 1; // 1..4 input steps, 5 = confirm
+  var lastFocus = null;
+
+  var state = { vehicle:'', service:'', servicePrice:'', date:'', time:'', name:'', phone:'', email:'', address:'' };
+
+  /* Service catalogues keyed by vehicle category */
+  var SERVICES = {
+    car: [
+      {id:'express', name:'Express Shine', desc:'Wash, wheels, quick interior', price:'from $79'},
+      {id:'full', name:'Full Detail', desc:'Deep interior + spray ceramic', price:'from $169'},
+      {id:'ceramic', name:'Ceramic Pro', desc:'9H coating + correction', price:'from $449'},
+      {id:'plan-showroom', name:'Showroom Plan', desc:'Monthly full detail membership', price:'$129/mo'}
+    ],
+    boat: [
+      {id:'deck', name:'Deck Refresh', desc:'Salt-flush wash + deck scrub', price:'from $10/ft'},
+      {id:'marine', name:'Full Marine Detail', desc:'Hull wax + cabin detail', price:'from $22/ft'},
+      {id:'gelcoat', name:'Gelcoat Ceramic', desc:'Correction + marine coating', price:'from $38/ft'},
+      {id:'plan-marina', name:'Marina Plan', desc:'Monthly dockside membership', price:'$199/mo'}
+    ]
+  };
+  /* friendly labels for direct-booking buttons */
+  var SERVICE_LABELS = {
+    express:'Express Shine', full:'Full Detail', ceramic:'Ceramic Pro',
+    deck:'Deck Refresh', marine:'Full Marine Detail', gelcoat:'Gelcoat Ceramic',
+    'plan-fresh':'Fresh Plan', 'plan-showroom':'Showroom Plan', 'plan-marina':'Marina Plan'
+  };
+
+  function vehicleCategory(){ return /Boat/i.test(state.vehicle) ? 'boat' : 'car'; }
+
+  function renderServices(){
+    var cat = vehicleCategory();
+    var list = document.getElementById('serviceList');
+    list.innerHTML = '';
+    SERVICES[cat].forEach(function(s){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt full' + (state.service === s.name ? ' sel' : '');
+      b.setAttribute('data-group','service');
+      b.setAttribute('data-value', s.name);
+      b.setAttribute('data-price', s.price);
+      b.innerHTML = '<span class="ot"><b>'+s.name+'</b><span>'+s.desc+'</span></span><span class="pr">'+s.price+'</span>';
+      list.appendChild(b);
+    });
+  }
+
+  function buildSummary(target){
+    var box = document.getElementById(target);
+    box.innerHTML = ''
+      + row('Vehicle', state.vehicle || '—')
+      + row('Service', state.service || '—')
+      + row('When', (state.date ? formatDate(state.date) : '—') + (state.time ? ' · ' + state.time : ''))
+      + (state.servicePrice ? row('Estimate', state.servicePrice) : '');
+    function row(l,v){ return '<div class="sr"><span>'+l+'</span><b>'+v+'</b></div>'; }
+  }
+
+  function formatDate(d){
+    try{
+      var parts = d.split('-');
+      var dt = new Date(parts[0], parts[1]-1, parts[2]);
+      return dt.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'});
+    }catch(e){ return d; }
+  }
+
+  /* ---- Option selection (vehicle / service / time) ---- */
+  document.addEventListener('click', function(e){
+    var opt = e.target.closest('[data-group]');
+    if(!opt || !modal.contains(opt)) return;
+    var group = opt.getAttribute('data-group');
+    var siblings = opt.parentElement.querySelectorAll('[data-group="'+group+'"]');
+    siblings.forEach(function(s){ s.classList.remove('sel'); });
+    opt.classList.add('sel');
+    var val = opt.getAttribute('data-value');
+    if(group === 'vehicle'){
+      if(state.vehicle !== val){ state.service=''; state.servicePrice=''; }
+      state.vehicle = val;
+    } else if(group === 'service'){
+      state.service = val; state.servicePrice = opt.getAttribute('data-price') || '';
+    } else if(group === 'time'){
+      state.time = val;
+      clearErr('slotField');
+    }
+  });
+
+  /* ---- Open / close ---- */
+  function openModal(presetVehicle, presetService){
+    lastFocus = document.activeElement;
+    // handle presets from service / plan buttons
+    if(presetVehicle){
+      var v = presetVehicle === 'boat' ? 'Boat (up to 30ft)' : 'Car / Sedan';
+      state.vehicle = v;
+      document.querySelectorAll('[data-group="vehicle"]').forEach(function(o){
+        o.classList.toggle('sel', o.getAttribute('data-value') === v);
+      });
+    }
+    if(presetService && SERVICE_LABELS[presetService]){
+      state.service = SERVICE_LABELS[presetService];
+    }
+    // jump to step 2 if vehicle preset, else step 1
+    goTo(presetVehicle ? 2 : 1);
+    if(presetVehicle) renderServices();
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ document.getElementById('modalClose').focus(); }, 50);
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('.book-trigger').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      toggleDrawer(false);
+      openModal(btn.getAttribute('data-vehicle'), btn.getAttribute('data-service'));
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  /* ---- Step navigation ---- */
+  function goTo(step){
+    current = step;
+    form.querySelectorAll('.step').forEach(function(s){
+      s.classList.toggle('active', +s.getAttribute('data-step') === step);
+    });
+    // progress (only for steps 1-4)
+    var pct = Math.min(step,4) * 25;
+    progressBar.style.width = pct + '%';
+    document.querySelectorAll('.progress .labels span').forEach(function(sp){
+      sp.classList.toggle('active', +sp.getAttribute('data-pl') <= Math.min(step,4));
+    });
+    document.getElementById('progressWrap').style.display = step >= 5 ? 'none' : '';
+
+    backBtn.style.display = (step > 1 && step < 5) ? '' : 'none';
+    if(step === 4){ nextBtn.textContent = 'Confirm booking ✓'; }
+    else if(step === 5){ nextBtn.textContent = 'Done'; backBtn.style.display='none'; }
+    else { nextBtn.textContent = 'Continue →'; }
+
+    if(step === 2) renderServices();
+    if(step === 4) buildSummary('summaryBox');
+  }
+
+  function clearErr(fieldId){ document.getElementById(fieldId).classList.remove('invalid'); }
+
+  function validateStep(step){
+    if(step === 1){
+      if(!state.vehicle){ shake(); return false; }
+    }
+    if(step === 2){
+      if(!state.service){ shake(); return false; }
+    }
+    if(step === 3){
+      var ok = true;
+      var dateVal = document.getElementById('bkDate').value;
+      if(!dateVal){ document.getElementById('dateField').classList.add('invalid'); ok = false; }
+      else { state.date = dateVal; clearErr('dateField'); }
+      if(!state.time){ document.getElementById('slotField').classList.add('invalid'); ok = false; }
+      return ok;
+    }
+    if(step === 4){
+      var ok2 = true;
+      var name = document.getElementById('bkName').value.trim();
+      var phone = document.getElementById('bkPhone').value.trim();
+      var email = document.getElementById('bkEmail').value.trim();
+      var addr = document.getElementById('bkAddr').value.trim();
+      if(name.length < 2){ document.getElementById('nameField').classList.add('invalid'); ok2=false; } else { state.name=name; clearErr('nameField'); }
+      if(phone.replace(/\D/g,'').length < 10){ document.getElementById('phoneField').classList.add('invalid'); ok2=false; } else { state.phone=phone; clearErr('phoneField'); }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ document.getElementById('emailField').classList.add('invalid'); ok2=false; } else { state.email=email; clearErr('emailField'); }
+      if(addr.length < 4){ document.getElementById('addrField').classList.add('invalid'); ok2=false; } else { state.address=addr; clearErr('addrField'); }
+      return ok2;
+    }
+    return true;
+  }
+
+  function shake(){
+    var m = modal.querySelector('.modal');
+    m.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:280});
+  }
+
+  nextBtn.addEventListener('click', function(){
+    if(current === 5){ closeModal(); resetForm(); return; }
+    if(!validateStep(current)) return;
+    if(current === 4){
+      // "submit"
+      submitBooking();
+      return;
+    }
+    goTo(current + 1);
+  });
+  backBtn.addEventListener('click', function(){ if(current > 1) goTo(current - 1); });
+
+  /* clear field errors as the user types */
+  ['bkName','bkPhone','bkEmail','bkAddr','bkDate'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ this.closest('.field').classList.remove('invalid'); });
+  });
+
+  function submitBooking(){
+    // In production this would POST to the booking API.
+    buildSummary('confirmSummary');
+    var ct = document.getElementById('confirmText');
+    ct.textContent = 'Thanks, ' + (state.name.split(' ')[0] || 'friend') + '! A confirmation is heading to ' + state.email + '. We\'ll roll up to ' + (state.address || 'your location') + ' on ' + formatDate(state.date) + ' at ' + state.time + ' — no phone tag required.';
+    goTo(5);
+  }
+
+  function resetForm(){
+    state = { vehicle:'', service:'', servicePrice:'', date:'', time:'', name:'', phone:'', email:'', address:'' };
+    form.reset();
+    document.querySelectorAll('.opt.sel,.slot.sel').forEach(function(o){ o.classList.remove('sel'); });
+    document.querySelectorAll('.field.invalid').forEach(function(f){ f.classList.remove('invalid'); });
+    goTo(1);
+  }
+
+  /* set min date = today */
+  (function(){
+    var d = new Date();
+    var iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    document.getElementById('bkDate').min = iso;
+  })();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="FreshNest — recurring residential house cleaning in Miami & South Florida. Book a vetted, insured cleaner online in 60 seconds with upfront flat pricing." />
+<title>FreshNest — Miami House Cleaning, Booked in 60 Seconds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green-900: #0f3d2e;
+    --green-700: #1c6b4a;
+    --green-500: #2faa6e;
+    --green-300: #7fd4a3;
+    --green-100: #d6f1e0;
+    --green-50:  #eef9f2;
+    --mint:      #effaf3;
+    --warm:      #ff9c6b;
+    --warm-soft: #ffe7d6;
+    --sun:       #ffce5c;
+    --ink:       #112019;
+    --slate:     #5b6f66;
+    --white:     #ffffff;
+    --cream:     #fbfcf9;
+    --shadow-sm: 0 2px 8px rgba(15,61,46,.06);
+    --shadow-md: 0 14px 40px rgba(15,61,46,.10);
+    --shadow-lg: 0 30px 70px rgba(15,61,46,.16);
+    --radius:    22px;
+    --radius-lg: 34px;
+    --maxw:      1180px;
+    --ease:      cubic-bezier(.22,1,.36,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.08; letter-spacing: -.01em; font-weight: 600; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--green-700); background: var(--green-100);
+    padding: 7px 15px; border-radius: 100px;
+  }
+  .section { padding: clamp(64px, 9vw, 130px) 0; }
+  .center { text-align: center; }
+  .lead { color: var(--slate); font-size: clamp(1rem, 1.6vw, 1.18rem); max-width: 620px; }
+  .center .lead { margin-left: auto; margin-right: auto; }
+  h2.title { font-size: clamp(2rem, 4.5vw, 3.3rem); margin: 18px 0 16px; }
+  .grad-text { background: linear-gradient(115deg, var(--green-700), var(--green-500) 55%, var(--warm)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+  /* ---- buttons ---- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    font-weight: 700; font-size: 1rem; padding: 15px 28px; border-radius: 100px;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .25s;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(118deg, var(--green-700), var(--green-500));
+    color: #fff; box-shadow: 0 12px 28px rgba(47,170,110,.40);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(47,170,110,.52); }
+  .btn-ghost { background: var(--white); color: var(--green-900); box-shadow: var(--shadow-sm); border: 1.5px solid var(--green-100); }
+  .btn-ghost:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .btn-warm { background: linear-gradient(118deg, var(--warm), #ff7b45); color: #fff; box-shadow: 0 12px 28px rgba(255,123,69,.38); }
+  .btn-warm:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(255,123,69,.5); }
+  .btn-lg { padding: 18px 36px; font-size: 1.08rem; }
+
+  /* ---- header ---- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(14px);
+    background: rgba(251,252,249,.78);
+    border-bottom: 1px solid rgba(15,61,46,.06);
+    transition: box-shadow .3s;
+  }
+  header.scrolled { box-shadow: var(--shadow-sm); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: 'Fraunces'; font-weight: 700; font-size: 1.4rem; color: var(--green-900); }
+  .logo-mark {
+    width: 40px; height: 40px; border-radius: 13px; flex: none;
+    background: linear-gradient(135deg, var(--green-500), var(--green-700));
+    display: grid; place-items: center; box-shadow: 0 6px 16px rgba(47,170,110,.4);
+  }
+  .logo-mark svg { width: 22px; height: 22px; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a.lnk { font-weight: 600; font-size: .96rem; color: var(--ink); opacity: .82; transition: opacity .2s; }
+  .nav-links a.lnk:hover { opacity: 1; color: var(--green-700); }
+  .nav-cta { display: flex; align-items: center; gap: 14px; }
+  .menu-btn { display: none; background: var(--white); border: 1.5px solid var(--green-100); border-radius: 12px; width: 46px; height: 46px; align-items: center; justify-content: center; }
+  .menu-btn span { display: block; width: 20px; height: 2px; background: var(--green-900); position: relative; }
+  .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; width: 20px; height: 2px; background: var(--green-900); }
+  .menu-btn span::before { top: -6px; } .menu-btn span::after { top: 6px; }
+
+  /* ---- hero ---- */
+  .hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 clamp(60px, 8vw, 110px); overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: -1; background:
+      radial-gradient(900px 500px at 78% -8%, var(--green-100), transparent 60%),
+      radial-gradient(700px 500px at 6% 100%, var(--warm-soft), transparent 55%),
+      var(--cream); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(8px); opacity: .5; z-index: -1; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 700; }
+  .hero p.lead { margin: 22px 0 30px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .hero-trust { display: flex; gap: 26px; margin-top: 34px; flex-wrap: wrap; }
+  .hero-trust .ht { display: flex; align-items: center; gap: 9px; font-size: .92rem; font-weight: 600; color: var(--green-900); }
+  .hero-trust .ht svg { width: 20px; height: 20px; color: var(--green-500); flex: none; }
+  .rating-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .stars { color: var(--sun); font-size: 1.1rem; letter-spacing: 2px; }
+  .rating-row small { color: var(--slate); font-weight: 600; }
+
+  /* hero card */
+  .hero-card {
+    background: var(--white); border-radius: var(--radius-lg); padding: 26px;
+    box-shadow: var(--shadow-lg); position: relative;
+  }
+  .hero-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .hero-card-top .badge60 { background: var(--green-50); color: var(--green-700); font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: 100px; display: inline-flex; gap: 6px; align-items: center; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green-500); box-shadow: 0 0 0 0 rgba(47,170,110,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(47,170,110,.5);} 70%{box-shadow:0 0 0 9px rgba(47,170,110,0);} 100%{box-shadow:0 0 0 0 rgba(47,170,110,0);} }
+  .photo {
+    height: 230px; border-radius: 20px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(120px 120px at 78% 24%, rgba(255,206,92,.5), transparent),
+      linear-gradient(135deg, #cfeede, #a9e0c2 60%, #8fd5b3);
+  }
+  .photo .room { position: absolute; inset: 0; }
+  .photo .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(#f4e7d4, #e7d2b3); }
+  .photo .win { position: absolute; top: 26px; left: 26px; width: 86px; height: 92px; border-radius: 10px; background: linear-gradient(160deg,#eafaff,#bfeaff); box-shadow: inset 0 0 0 6px #fff, 0 6px 14px rgba(0,0,0,.08); }
+  .photo .couch { position: absolute; right: 26px; bottom: 34%; width: 130px; height: 60px; background: #fff; border-radius: 14px 14px 6px 6px; box-shadow: 0 8px 16px rgba(0,0,0,.10); }
+  .photo .couch::before { content:""; position:absolute; top:-16px; left:8px; right:8px; height:28px; background:#fff; border-radius:12px; }
+  .photo .plant { position:absolute; left:30px; bottom:34%; width:30px; height:46px; background:linear-gradient(#3fa873,#2c8a5b); border-radius:50% 50% 8px 8px; }
+  .photo .plant::before{content:"";position:absolute;bottom:-12px;left:5px;width:20px;height:16px;background:#d98c4a;border-radius:4px;}
+  .sparkle { position: absolute; color: #fff; font-size: 1.2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,.15)); animation: twinkle 3s infinite; }
+  @keyframes twinkle { 0%,100%{opacity:.4;transform:scale(.8);} 50%{opacity:1;transform:scale(1.15);} }
+  .hero-card-meta { display: flex; align-items: center; gap: 14px; margin: 18px 0 16px; }
+  .avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg,var(--warm),var(--sun)); display: grid; place-items: center; color: #fff; font-weight: 800; flex: none; }
+  .hero-card-meta b { display: block; font-size: .98rem; }
+  .hero-card-meta small { color: var(--slate); }
+  .price-pill { margin-left: auto; text-align: right; }
+  .price-pill b { font-family: 'Fraunces'; font-size: 1.5rem; color: var(--green-900); }
+  .price-pill small { display: block; color: var(--slate); font-size: .72rem; }
+  .floatcard { position: absolute; background: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: .85rem; }
+  .floatcard.fc1 { top: -22px; left: -24px; color: var(--green-700); animation: floaty 5s ease-in-out infinite; }
+  .floatcard.fc2 { bottom: 34px; right: -28px; color: var(--warm); animation: floaty 6s ease-in-out .5s infinite; }
+  .floatcard svg { width: 18px; height: 18px; }
+  @keyframes floaty { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+  /* logo strip */
+  .strip { border-top: 1px solid rgba(15,61,46,.06); border-bottom: 1px solid rgba(15,61,46,.06); background: var(--white); padding: 22px 0; }
+  .strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .strip-inner .stat { text-align: center; flex: 1; min-width: 120px; }
+  .strip-inner .stat b { font-family: 'Fraunces'; font-size: clamp(1.5rem,3vw,2.1rem); color: var(--green-700); display: block; }
+  .strip-inner .stat span { font-size: .85rem; color: var(--slate); font-weight: 600; }
+
+  /* feature grid */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card {
+    background: var(--white); border-radius: var(--radius); padding: 30px;
+    box-shadow: var(--shadow-sm); border: 1px solid rgba(15,61,46,.05);
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; }
+  .ico svg { width: 28px; height: 28px; }
+  .ico.g { background: var(--green-100); color: var(--green-700); }
+  .ico.w { background: var(--warm-soft); color: #e8763f; }
+  .ico.s { background: #fff2cf; color: #d4a015; }
+  .card h3 { font-size: 1.28rem; margin-bottom: 9px; }
+  .card p { color: var(--slate); font-size: .98rem; }
+
+  /* services */
+  .svc { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .svc .pop { position: absolute; top: 22px; right: 22px; background: var(--green-900); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 100px; }
+  .svc .svc-price { font-family: 'Fraunces'; font-size: 1.7rem; color: var(--green-900); margin: 6px 0 14px; }
+  .svc .svc-price small { font-size: .8rem; color: var(--slate); font-family: 'Plus Jakarta Sans'; font-weight: 600; }
+  .svc ul.feats { margin: 4px 0 22px; display: grid; gap: 10px; }
+  .svc ul.feats li { display: flex; gap: 10px; align-items: flex-start; font-size: .94rem; color: #2c3a33; }
+  .svc ul.feats li svg { width: 18px; height: 18px; color: var(--green-500); flex: none; margin-top: 3px; }
+  .svc .btn { margin-top: auto; width: 100%; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: s; }
+  .step { background: var(--white); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow-sm); position: relative; }
+  .step .num { font-family: 'Fraunces'; font-size: 2.6rem; color: var(--green-300); line-height: 1; margin-bottom: 12px; }
+  .step h3 { font-size: 1.18rem; margin-bottom: 7px; }
+  .step p { color: var(--slate); font-size: .92rem; }
+  .step .arr { position: absolute; right: -16px; top: 46px; color: var(--green-300); z-index: 2; }
+
+  /* estimator */
+  .estimator-wrap { background: linear-gradient(140deg, var(--green-900), #0a4d34 60%, var(--green-700)); border-radius: var(--radius-lg); padding: clamp(28px, 4vw, 56px); color: #fff; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+  .estimator-wrap::after { content:""; position:absolute; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle,rgba(255,206,92,.22),transparent 70%); top:-120px; right:-80px; }
+  .est-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px,4vw,52px); align-items: center; position: relative; }
+  .est h2 { color: #fff; font-size: clamp(1.8rem,3.4vw,2.6rem); }
+  .est .lead { color: rgba(255,255,255,.82); }
+  .est-controls { margin-top: 28px; display: grid; gap: 26px; }
+  .ctl label { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 12px; font-size: 1rem; }
+  .ctl label .val { background: rgba(255,255,255,.14); padding: 4px 14px; border-radius: 100px; font-family: 'Fraunces'; font-size: 1rem; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 100px; background: rgba(255,255,255,.22); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sun); cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.3); border: 3px solid #fff; transition: transform .15s; }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--sun); cursor: pointer; border: 3px solid #fff; }
+  .seg { display: flex; background: rgba(255,255,255,.12); border-radius: 14px; padding: 5px; gap: 5px; }
+  .seg button { flex: 1; background: transparent; color: rgba(255,255,255,.8); font-weight: 700; padding: 10px 6px; border-radius: 10px; font-size: .9rem; transition: all .25s; }
+  .seg button.active { background: #fff; color: var(--green-900); box-shadow: var(--shadow-sm); }
+  .est-result { background: #fff; color: var(--ink); border-radius: 26px; padding: 34px; text-align: center; box-shadow: var(--shadow-lg); }
+  .est-result small.cap { color: var(--slate); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
+  .est-price { font-family: 'Fraunces'; font-size: clamp(3rem,7vw,4.2rem); color: var(--green-700); line-height: 1; margin: 8px 0; transition: color .3s; }
+  .est-price .dol { font-size: .5em; vertical-align: top; }
+  .est-freq-note { color: var(--slate); font-size: .92rem; min-height: 22px; }
+  .save-tag { display: inline-block; background: var(--green-100); color: var(--green-700); font-weight: 700; padding: 6px 14px; border-radius: 100px; font-size: .82rem; margin: 14px 0 18px; }
+  .est-result .btn { width: 100%; }
+
+  /* plans */
+  .plans { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; align-items: stretch; }
+  .plan { background: var(--white); border-radius: var(--radius); padding: 34px 28px; box-shadow: var(--shadow-sm); border: 1px solid rgba(15,61,46,.05); display: flex; flex-direction: column; position: relative; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .plan:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .plan.feat { background: linear-gradient(160deg,#fff, var(--green-50)); border: 2px solid var(--green-300); transform: scale(1.03); }
+  .plan.feat:hover { transform: scale(1.03) translateY(-6px); }
+  .plan .tag { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(118deg,var(--warm),#ff7b45); color: #fff; font-weight: 700; font-size: .76rem; padding: 6px 16px; border-radius: 100px; letter-spacing: .05em; box-shadow: var(--shadow-sm); }
+  .plan h3 { font-size: 1.4rem; }
+  .plan .disc { color: var(--green-700); font-weight: 700; font-size: .9rem; margin: 4px 0 16px; }
+  .plan .pp { font-family: 'Fraunces'; font-size: 2.6rem; color: var(--green-900); }
+  .plan .pp small { font-size: .9rem; color: var(--slate); font-family: 'Plus Jakarta Sans'; font-weight: 600; }
+  .plan .was { color: var(--slate); text-decoration: line-through; font-size: .95rem; margin-bottom: 18px; }
+  .plan ul { display: grid; gap: 11px; margin: 8px 0 24px; }
+  .plan ul li { display: flex; gap: 10px; font-size: .94rem; color: #2c3a33; }
+  .plan ul li svg { width: 18px; height: 18px; color: var(--green-500); flex: none; margin-top: 3px; }
+  .plan .btn { margin-top: auto; width: 100%; }
+
+  /* trust */
+  .trust-sec { background: var(--mint); }
+  .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,64px); align-items: center; }
+  .vet-list { display: grid; gap: 16px; margin-top: 22px; }
+  .vet-item { display: flex; gap: 16px; background: #fff; padding: 20px 22px; border-radius: 18px; box-shadow: var(--shadow-sm); align-items: flex-start; }
+  .vet-item .vi { width: 46px; height: 46px; border-radius: 13px; background: var(--green-100); color: var(--green-700); display: grid; place-items: center; flex: none; }
+  .vet-item .vi svg { width: 24px; height: 24px; }
+  .vet-item b { font-size: 1.05rem; }
+  .vet-item p { color: var(--slate); font-size: .92rem; margin-top: 2px; }
+  .guarantee { background: linear-gradient(135deg,var(--green-700),var(--green-500)); color: #fff; border-radius: var(--radius-lg); padding: clamp(34px,5vw,52px); position: relative; overflow: hidden; }
+  .guarantee::before { content:""; position:absolute; width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.1);top:-90px;left:-60px; }
+  .seal { width: 96px; height: 96px; border-radius: 50%; background: #fff; color: var(--green-700); display: grid; place-items: center; margin-bottom: 22px; box-shadow: var(--shadow-md); position: relative; }
+  .seal svg { width: 48px; height: 48px; }
+  .guarantee h3 { color: #fff; font-size: clamp(1.6rem,3vw,2.2rem); margin-bottom: 12px; }
+  .guarantee p { color: rgba(255,255,255,.9); position: relative; }
+
+  /* reviews */
+  .rev-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .review { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); border: 1px solid rgba(15,61,46,.05); display: flex; flex-direction: column; }
+  .review .stars { margin-bottom: 12px; }
+  .review p { font-size: 1.02rem; color: #2c3a33; margin-bottom: 20px; flex: 1; }
+  .review .who { display: flex; align-items: center; gap: 12px; }
+  .review .who .av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; flex: none; }
+  .review .who b { display: block; font-size: .96rem; }
+  .review .who small { color: var(--slate); }
+
+  /* area */
+  .area-sec { background: linear-gradient(180deg,var(--cream),var(--green-50)); }
+  .area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,60px); align-items: center; }
+  .area-pills { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
+  .area-pills span { background: #fff; border: 1px solid var(--green-100); color: var(--green-900); font-weight: 600; padding: 10px 18px; border-radius: 100px; font-size: .92rem; box-shadow: var(--shadow-sm); transition: transform .2s; }
+  .area-pills span:hover { transform: translateY(-3px); background: var(--green-50); }
+  .map-card { background: #fff; border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-md); }
+  .map-card .map {
+    height: 360px; border-radius: 24px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(160px 160px at 62% 56%, rgba(47,170,110,.28), transparent 70%),
+      linear-gradient(160deg,#e8f5ee,#d3eede);
+  }
+  .map .coast { position: absolute; right: 0; top: 0; bottom: 0; width: 30%; background: linear-gradient(120deg,#bfeaff,#9bd9f5); }
+  .map .coast::before { content:""; position:absolute; left:-26px; top:0; bottom:0; width:50px; background: var(--white); border-radius:50%; filter: blur(14px); opacity:.6; }
+  .map .pin { position: absolute; transform: translate(-50%,-100%); }
+  .map .pin .dot { width: 18px; height: 18px; background: var(--green-700); border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: var(--shadow-sm); }
+  .map .pin small { position: absolute; left: 22px; top: -2px; white-space: nowrap; font-size: .72rem; font-weight: 700; color: var(--green-900); background: #fff; padding: 2px 8px; border-radius: 8px; box-shadow: var(--shadow-sm); }
+  .map .ring { position: absolute; left: 56%; top: 52%; width: 150px; height: 150px; border: 2px dashed rgba(47,170,110,.5); border-radius: 50%; transform: translate(-50%,-50%); animation: spin 26s linear infinite; }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  /* faq */
+  .faq { max-width: 800px; margin: 0 auto; display: grid; gap: 14px; }
+  .q { background: var(--white); border-radius: 18px; box-shadow: var(--shadow-sm); border: 1px solid rgba(15,61,46,.05); overflow: hidden; }
+  .q button { width: 100%; background: none; text-align: left; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 1.06rem; color: var(--ink); }
+  .q button .pm { flex: none; width: 28px; height: 28px; border-radius: 9px; background: var(--green-50); color: var(--green-700); display: grid; place-items: center; font-size: 1.3rem; transition: transform .3s; }
+  .q.open button .pm { transform: rotate(45deg); }
+  .q .ans { max-height: 0; overflow: hidden; transition: max-height .4s var(--ease); }
+  .q .ans p { padding: 0 24px 22px; color: var(--slate); }
+
+  /* final cta */
+  .final { background: linear-gradient(140deg,var(--green-900),#0a5237 60%, var(--green-700)); color: #fff; border-radius: var(--radius-lg); padding: clamp(44px,6vw,80px); text-align: center; position: relative; overflow: hidden; }
+  .final::before, .final::after { content:""; position:absolute; border-radius:50%; }
+  .final::before { width: 300px; height: 300px; background: radial-gradient(circle,rgba(255,206,92,.2),transparent 70%); top: -100px; left: -60px; }
+  .final::after { width: 300px; height: 300px; background: radial-gradient(circle,rgba(255,156,107,.18),transparent 70%); bottom: -120px; right: -60px; }
+  .final h2 { color: #fff; font-size: clamp(2rem,4.5vw,3.2rem); position: relative; }
+  .final p { color: rgba(255,255,255,.85); max-width: 560px; margin: 16px auto 30px; position: relative; }
+  .final .btn { position: relative; }
+
+  /* footer */
+  footer { padding: 60px 0 36px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 36px; border-bottom: 1px solid rgba(15,61,46,.08); }
+  .foot-grid p { color: var(--slate); font-size: .94rem; margin-top: 14px; max-width: 280px; }
+  .foot-col h4 { font-family: 'Plus Jakarta Sans'; font-weight: 800; font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: var(--green-900); margin-bottom: 16px; }
+  .foot-col a { display: block; color: var(--slate); font-size: .94rem; margin-bottom: 11px; transition: color .2s; }
+  .foot-col a:hover { color: var(--green-700); }
+  .foot-bot { display: flex; justify-content: space-between; align-items: center; padding-top: 26px; flex-wrap: wrap; gap: 12px; color: var(--slate); font-size: .88rem; }
+
+  /* reveal animation */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---- booking modal ---- */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,32,25,.55); backdrop-filter: blur(6px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 18px; opacity: 0; transition: opacity .3s; }
+  .modal-overlay.show { display: flex; opacity: 1; }
+  .modal { background: var(--cream); border-radius: 28px; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg); transform: translateY(20px) scale(.98); transition: transform .35s var(--ease); }
+  .modal-overlay.show .modal { transform: none; }
+  .modal-head { padding: 24px 26px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+  .modal-head .brand { font-size: 1.15rem; }
+  .modal-close { background: #fff; border: 1px solid var(--green-100); width: 40px; height: 40px; border-radius: 12px; font-size: 1.4rem; color: var(--slate); display: grid; place-items: center; line-height: 1; }
+  .modal-close:hover { background: var(--green-50); }
+  .progress { padding: 18px 26px 6px; }
+  .progress .bar { height: 7px; background: var(--green-100); border-radius: 100px; overflow: hidden; }
+  .progress .bar i { display: block; height: 100%; background: linear-gradient(90deg,var(--green-700),var(--green-500)); border-radius: 100px; transition: width .4s var(--ease); width: 20%; }
+  .progress small { display: block; margin-top: 8px; color: var(--slate); font-weight: 600; font-size: .82rem; }
+  .modal-body { padding: 12px 26px 26px; }
+  .mstep { display: none; animation: fadeStep .4s var(--ease); }
+  .mstep.active { display: block; }
+  @keyframes fadeStep { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  .mstep h3 { font-size: 1.5rem; margin-bottom: 4px; }
+  .mstep .sub { color: var(--slate); font-size: .94rem; margin-bottom: 20px; }
+  .opt-grid { display: grid; gap: 12px; }
+  .opt-grid.two { grid-template-columns: 1fr 1fr; }
+  .opt-grid.three { grid-template-columns: repeat(3,1fr); }
+  .opt { background: #fff; border: 2px solid transparent; border-radius: 16px; padding: 18px; cursor: pointer; transition: all .2s; box-shadow: var(--shadow-sm); text-align: left; display: flex; flex-direction: column; gap: 3px; }
+  .opt:hover { border-color: var(--green-300); }
+  .opt.sel { border-color: var(--green-500); background: var(--green-50); }
+  .opt b { font-size: 1.02rem; }
+  .opt small { color: var(--slate); font-size: .84rem; }
+  .opt .op { color: var(--green-700); font-weight: 700; font-size: .9rem; }
+  .counter { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+  .counter b { font-size: 1rem; }
+  .counter small { color: var(--slate); display: block; font-size: .82rem; }
+  .cbtns { display: flex; align-items: center; gap: 14px; }
+  .cbtns button { width: 38px; height: 38px; border-radius: 11px; background: var(--green-50); color: var(--green-700); font-size: 1.4rem; font-weight: 700; display: grid; place-items: center; line-height: 1; transition: background .2s; }
+  .cbtns button:hover { background: var(--green-100); }
+  .cbtns span { min-width: 22px; text-align: center; font-weight: 800; font-size: 1.1rem; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 7px; }
+  .field input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--green-100); border-radius: 13px; font-family: inherit; font-size: 1rem; background: #fff; transition: border .2s; }
+  .field input:focus { outline: none; border-color: var(--green-500); }
+  .summary { background: var(--green-50); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+  .summary .row { display: flex; justify-content: space-between; font-size: .92rem; padding: 5px 0; color: #2c3a33; }
+  .summary .row.total { border-top: 1.5px dashed var(--green-300); margin-top: 8px; padding-top: 12px; font-weight: 800; font-size: 1.15rem; color: var(--green-900); }
+  .summary .row.total span:last-child { font-family: 'Fraunces'; }
+  .modal-nav { display: flex; gap: 12px; margin-top: 20px; }
+  .modal-nav .btn { flex: 1; }
+  .modal-nav .btn-back { background: #fff; color: var(--green-900); box-shadow: var(--shadow-sm); flex: 0 0 auto; padding: 15px 22px; }
+  .success { text-align: center; padding: 14px 0; }
+  .success .check { width: 88px; height: 88px; border-radius: 50%; background: var(--green-100); color: var(--green-700); display: grid; place-items: center; margin: 0 auto 20px; animation: pop .5s var(--ease); }
+  .success .check svg { width: 46px; height: 46px; }
+  @keyframes pop { 0% { transform: scale(0); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+  .success h3 { font-size: 1.7rem; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 920px) {
+    .hero-grid, .est-grid, .trust-grid, .area-grid { grid-template-columns: 1fr; }
+    .grid-3, .steps, .plans, .rev-grid { grid-template-columns: 1fr 1fr; }
+    .step .arr { display: none; }
+    .plan.feat { transform: none; } .plan.feat:hover { transform: translateY(-6px); }
+    .est-result { order: -1; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .hero-card { max-width: 460px; margin: 0 auto; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .menu-btn { display: flex; }
+    .nav-cta .btn-ghost { display: none; }
+    .grid-3, .steps, .plans, .rev-grid, .grid-2 { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
+    .opt-grid.two, .opt-grid.three { grid-template-columns: 1fr; }
+    .floatcard.fc1, .floatcard.fc2 { display: none; }
+    .hero-trust { gap: 16px; }
+  }
+
+  /* mobile drawer */
+  .drawer { position: fixed; inset: 0; z-index: 200; background: var(--cream); transform: translateX(100%); transition: transform .35s var(--ease); padding: 26px 24px; display: flex; flex-direction: column; }
+  .drawer.open { transform: none; }
+  .drawer .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+  .drawer a.lnk { font-family: 'Fraunces'; font-size: 1.6rem; padding: 14px 0; border-bottom: 1px solid rgba(15,61,46,.08); }
+  .drawer .btn { margin-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="FreshNest home">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 13c2-5 6-8 14-9-1 8-4 12-9 14-2.2.9-5 .5-5 .5s-1.2-3-.5-5z" fill="#fff"/><path d="M7 17c2-4 5-6 9-7" stroke="#2faa6e" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      FreshNest
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="lnk" href="#why">Why Us</a>
+      <a class="lnk" href="#services">Services</a>
+      <a class="lnk" href="#estimator">Pricing</a>
+      <a class="lnk" href="#area">Service Area</a>
+      <a class="lnk" href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+13055550199">(305) 555-0199</a>
+      <button class="btn btn-primary" data-book>Book Now</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <span class="brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13c2-5 6-8 14-9-1 8-4 12-9 14-2.2.9-5 .5-5 .5s-1.2-3-.5-5z" fill="#fff"/></svg></span>FreshNest</span>
+    <button class="modal-close" id="drawerClose" aria-label="Close menu">&times;</button>
+  </div>
+  <a class="lnk" href="#why">Why Us</a>
+  <a class="lnk" href="#services">Services</a>
+  <a class="lnk" href="#estimator">Pricing</a>
+  <a class="lnk" href="#area">Service Area</a>
+  <a class="lnk" href="#faq">FAQ</a>
+  <button class="btn btn-primary btn-lg" data-book>Book My Cleaning</button>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <span class="blob" style="width:220px;height:220px;background:var(--green-300);top:12%;left:-60px;"></span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">★ Miami &amp; South Florida</span>
+      <h1>A cleaner home,<br><span class="grad-text">booked in 60 seconds.</span></h1>
+      <p class="lead">Skip the phone tag and pushy quotes. Pick your plan, see your <strong>flat upfront price</strong>, and book a vetted, insured FreshNest cleaner online — instantly.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" data-book>Book My Cleaning →</button>
+        <a class="btn btn-ghost btn-lg" href="#estimator">See instant price</a>
+      </div>
+      <div class="hero-trust">
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z" fill="currentColor"/></svg> 2,000+ homes cleaned</span>
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Background-checked &amp; insured</span>
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 100% re-clean guarantee</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-card">
+        <div class="floatcard fc1"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Booked &amp; confirmed</div>
+        <div class="floatcard fc2"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Arrives Tue, 9 AM</div>
+        <div class="hero-card-top">
+          <strong style="font-family:'Fraunces';font-size:1.1rem;">Your cleaning</strong>
+          <span class="badge60"><span class="pulse"></span> 60-sec booking</span>
+        </div>
+        <div class="photo">
+          <div class="floor"></div>
+          <div class="win"></div>
+          <div class="couch"></div>
+          <div class="plant"></div>
+          <span class="sparkle" style="top:30px;right:40px;">✦</span>
+          <span class="sparkle" style="top:90px;left:120px;animation-delay:.6s;">✦</span>
+          <span class="sparkle" style="bottom:60px;right:90px;animation-delay:1.2s;">✦</span>
+        </div>
+        <div class="hero-card-meta">
+          <span class="avatar">M</span>
+          <div>
+            <b>Maria R. · Lead Cleaner</b>
+            <small>★ 4.9 · 380 cleanings · Insured</small>
+          </div>
+          <div class="price-pill">
+            <b>$129</b>
+            <small>flat, biweekly</small>
+          </div>
+        </div>
+        <button class="btn btn-warm" style="width:100%" data-book>Confirm booking</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS STRIP ===== -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <div class="stat"><b>2,000+</b><span>Homes cleaned</span></div>
+    <div class="stat"><b>4.9★</b><span>Avg. rating</span></div>
+    <div class="stat"><b>60 sec</b><span>To book online</span></div>
+    <div class="stat"><b>100%</b><span>Satisfaction guarantee</span></div>
+    <div class="stat"><b>$0</b><span>Hidden fees</span></div>
+  </div>
+</div>
+
+<!-- ===== WHY ===== -->
+<section class="section" id="why">
+  <div class="wrap center reveal" style="margin-bottom:46px;">
+    <span class="eyebrow">Why FreshNest</span>
+    <h2 class="title">Cleaning, finally done the <span class="grad-text">modern way</span></h2>
+    <p class="lead">Most Miami cleaners are phone-only and word-of-mouth. We built something better: transparent, instant, and reliable — every single time.</p>
+  </div>
+  <div class="wrap grid-3">
+    <div class="card reveal">
+      <div class="ico g"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <h3>Book in 60 seconds</h3>
+      <p>No phone tag, no waiting on a quote. Pick your home size and plan, see your price, and lock in a time online — day or night.</p>
+    </div>
+    <div class="card reveal">
+      <div class="ico w"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16M7 13h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+      <h3>Flat upfront pricing</h3>
+      <p>The price you see is the price you pay. No surprise add-ons, no hourly meter running. Transparent flat rates, every time.</p>
+    </div>
+    <div class="card reveal">
+      <div class="ico s"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Vetted &amp; insured pros</h3>
+      <p>Every cleaner is background-checked, trained, and fully insured. The same trusted face for your recurring visits.</p>
+    </div>
+    <div class="card reveal">
+      <div class="ico g"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 12l-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Recurring plans, real savings</h3>
+      <p>Weekly, biweekly, or monthly — set it and forget it. The more often we visit, the more you save. Pause or skip anytime.</p>
+    </div>
+    <div class="card reveal">
+      <div class="ico w"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Re-clean guarantee</h3>
+      <p>Not 100% happy? Tell us within 24 hours and we'll come back and make it right — free. That's our promise.</p>
+    </div>
+    <div class="card reveal">
+      <div class="ico s"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9h14v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Local to South Florida</h3>
+      <p>Born and based in Miami. We know our neighborhoods — from Brickell condos to Coral Gables family homes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services" style="background:var(--green-50);">
+  <div class="wrap center reveal" style="margin-bottom:46px;">
+    <span class="eyebrow">Our Services</span>
+    <h2 class="title">Pick the clean your home needs</h2>
+    <p class="lead">Three straightforward services, all with flat upfront pricing and the same vetted, insured pros.</p>
+  </div>
+  <div class="wrap grid-3">
+    <div class="card svc reveal">
+      <div class="ico g"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16M7 13h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+      <h3>Standard Clean</h3>
+      <div class="svc-price">from $119 <small>/ visit</small></div>
+      <ul class="feats">
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Dusting, vacuuming &amp; mopping</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Kitchen &amp; bathroom sanitizing</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Trash, surfaces &amp; tidy-up</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Perfect for recurring upkeep</li>
+      </ul>
+      <button class="btn btn-ghost" data-book data-svc="standard">Book Standard</button>
+    </div>
+    <div class="card svc reveal">
+      <span class="pop">Most popular</span>
+      <div class="ico w"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z" fill="currentColor"/></svg></div>
+      <h3>Deep Clean</h3>
+      <div class="svc-price">from $229 <small>/ visit</small></div>
+      <ul class="feats">
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in Standard, plus…</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Baseboards, vents &amp; door frames</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Inside appliances &amp; cabinets</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Scrubbed grout &amp; build-up</li>
+      </ul>
+      <button class="btn btn-primary" data-book data-svc="deep">Book Deep Clean</button>
+    </div>
+    <div class="card svc reveal">
+      <div class="ico s"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-5 8 5v12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <h3>Move-In / Move-Out</h3>
+      <div class="svc-price">from $299 <small>/ visit</small></div>
+      <ul class="feats">
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Full top-to-bottom deep clean</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Inside all cabinets &amp; closets</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Appliance interiors &amp; walls</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Landlord / deposit ready</li>
+      </ul>
+      <button class="btn btn-ghost" data-book data-svc="move">Book Move-Out</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section" id="how">
+  <div class="wrap center reveal" style="margin-bottom:46px;">
+    <span class="eyebrow">How online booking works</span>
+    <h2 class="title">From messy to spotless in <span class="grad-text">4 easy steps</span></h2>
+  </div>
+  <div class="wrap steps">
+    <div class="step reveal">
+      <div class="num">1</div>
+      <h3>Tell us your home</h3>
+      <p>Bedrooms, bathrooms, and the type of clean you want. Takes seconds.</p>
+      <svg class="arr" width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="step reveal">
+      <div class="num">2</div>
+      <h3>See your flat price</h3>
+      <p>Instant, upfront pricing on screen. No quotes, no surprises, no hourly meter.</p>
+      <svg class="arr" width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="step reveal">
+      <div class="num">3</div>
+      <h3>Choose your plan &amp; date</h3>
+      <p>One-time or recurring. Pick a day that works — we handle the rest.</p>
+      <svg class="arr" width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="step reveal">
+      <div class="num">4</div>
+      <h3>Relax — we clean</h3>
+      <p>A vetted, insured pro arrives on time. Come home to fresh. That's it.</p>
+    </div>
+  </div>
+  <div class="wrap center" style="margin-top:40px;">
+    <button class="btn btn-primary btn-lg" data-book>Start my 60-second booking</button>
+  </div>
+</section>
+
+<!-- ===== ESTIMATOR ===== -->
+<section class="section" id="estimator">
+  <div class="wrap">
+    <div class="estimator-wrap est reveal">
+      <div class="est-grid">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,.15);color:#fff;">Instant price estimator</span>
+          <h2 style="margin-top:16px;">Know your price before you book</h2>
+          <p class="lead">Slide to match your home, choose how often, and watch your flat price update live. No email required.</p>
+          <div class="est-controls">
+            <div class="ctl">
+              <label>Bedrooms <span class="val" id="bedVal">2</span></label>
+              <input type="range" id="bedRange" min="1" max="6" value="2" step="1" />
+            </div>
+            <div class="ctl">
+              <label>Bathrooms <span class="val" id="bathVal">2</span></label>
+              <input type="range" id="bathRange" min="1" max="5" value="2" step="1" />
+            </div>
+            <div class="ctl">
+              <label>Clean type</label>
+              <div class="seg" id="typeSeg">
+                <button class="active" data-type="standard">Standard</button>
+                <button data-type="deep">Deep</button>
+                <button data-type="move">Move-out</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <label>Frequency</label>
+              <div class="seg" id="freqSeg">
+                <button data-freq="once">One-time</button>
+                <button data-freq="monthly">Monthly</button>
+                <button data-freq="biweekly" class="active">Biweekly</button>
+                <button data-freq="weekly">Weekly</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="est-result">
+          <small class="cap">Your flat price per visit</small>
+          <div class="est-price" id="estPrice"><span class="dol">$</span>129</div>
+          <div class="est-freq-note" id="estNote">Billed every 2 weeks · cancel anytime</div>
+          <div class="save-tag" id="saveTag">You save 15% vs. one-time</div>
+          <button class="btn btn-warm btn-lg" data-book data-from-estimator>Book this price →</button>
+          <p style="color:var(--slate);font-size:.8rem;margin-top:14px;">Flat rate · no hidden fees · insured pro</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLANS ===== -->
+<section class="section" id="plans" style="background:var(--green-50);">
+  <div class="wrap center reveal" style="margin-bottom:54px;">
+    <span class="eyebrow">Recurring plans</span>
+    <h2 class="title">Save more, the more we visit</h2>
+    <p class="lead">Based on a typical 2-bed / 2-bath standard clean. Set your schedule, skip or pause anytime — no contracts, ever.</p>
+  </div>
+  <div class="wrap plans">
+    <div class="plan reveal">
+      <h3>Monthly</h3>
+      <div class="disc">Save 10%</div>
+      <div class="pp">$135 <small>/ visit</small></div>
+      <div class="was">$150 one-time</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Once every 4 weeks</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Same trusted cleaner</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Free re-clean guarantee</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Skip or pause anytime</li>
+      </ul>
+      <button class="btn btn-ghost" data-book data-freq="monthly">Choose Monthly</button>
+    </div>
+    <div class="plan feat reveal">
+      <span class="tag">Best value ★</span>
+      <h3>Biweekly</h3>
+      <div class="disc">Save 15%</div>
+      <div class="pp">$128 <small>/ visit</small></div>
+      <div class="was">$150 one-time</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Every 2 weeks — most popular</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Priority scheduling</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Same trusted cleaner</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Skip or pause anytime</li>
+      </ul>
+      <button class="btn btn-primary" data-book data-freq="biweekly">Choose Biweekly</button>
+    </div>
+    <div class="plan reveal">
+      <h3>Weekly</h3>
+      <div class="disc">Save 20%</div>
+      <div class="pp">$120 <small>/ visit</small></div>
+      <div class="was">$150 one-time</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Every week — always spotless</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Top priority scheduling</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Biggest savings</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Skip or pause anytime</li>
+      </ul>
+      <button class="btn btn-ghost" data-book data-freq="weekly">Choose Weekly</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST ===== -->
+<section class="section trust-sec" id="trust">
+  <div class="wrap trust-grid">
+    <div class="reveal">
+      <span class="eyebrow">Trust &amp; safety</span>
+      <h2 class="title">Pros you can trust in your home</h2>
+      <p class="lead">We treat your home — and your safety — like our own. Every FreshNest cleaner clears a rigorous vetting process before their first booking.</p>
+      <div class="vet-list">
+        <div class="vet-item">
+          <span class="vi"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>Background-checked</b><p>National criminal &amp; identity screening on every cleaner before they ever enter a home.</p></div>
+        </div>
+        <div class="vet-item">
+          <span class="vi"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16M7 13h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div><b>Fully insured &amp; bonded</b><p>$2M liability coverage protects your home and belongings on every single visit.</p></div>
+        </div>
+        <div class="vet-item">
+          <span class="vi"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z" fill="currentColor"/></svg></span>
+          <div><b>Trained &amp; top-rated</b><p>Only a 4.7★+ track record keeps a cleaner on the platform. Quality is non-negotiable.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="guarantee">
+        <div class="seal">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>The 100% Satisfaction Re-Clean Guarantee</h3>
+        <p>If you're not thrilled with your clean, just let us know within 24 hours. We'll send a cleaner back to fix it — completely free. No arguments, no fine print. That's the FreshNest promise.</p>
+        <div style="display:flex;gap:30px;margin-top:26px;position:relative;flex-wrap:wrap;">
+          <div><b style="font-family:'Fraunces';font-size:2rem;display:block;">24h</b><small style="opacity:.85;">to request a re-clean</small></div>
+          <div><b style="font-family:'Fraunces';font-size:2rem;display:block;">$2M</b><small style="opacity:.85;">insurance coverage</small></div>
+          <div><b style="font-family:'Fraunces';font-size:2rem;display:block;">100%</b><small style="opacity:.85;">happiness, or free fix</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section" id="reviews">
+  <div class="wrap center reveal" style="margin-bottom:46px;">
+    <span class="eyebrow">★ 4.9 average rating</span>
+    <h2 class="title">Loved across South Florida</h2>
+    <p class="lead">Over 2,000 homes cleaned and counting. Here's what Miami homeowners say.</p>
+  </div>
+  <div class="wrap rev-grid">
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Booked in literally a minute on my phone at midnight. The price was exactly what the website said — no surprises. My place in Brickell has never looked better."</p>
+      <div class="who"><span class="av" style="background:linear-gradient(135deg,#2faa6e,#1c6b4a);">SL</span><div><b>Sofia L.</b><small>Brickell · Biweekly plan</small></div></div>
+    </div>
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>"After years of texting random cleaners and crossing my fingers, FreshNest is a breath of fresh air. Same wonderful cleaner every two weeks, fully insured. Worth every penny."</p>
+      <div class="who"><span class="av" style="background:linear-gradient(135deg,#ff9c6b,#ff7b45);">DM</span><div><b>David M.</b><small>Coral Gables · Weekly plan</small></div></div>
+    </div>
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Used the move-out clean and got my full deposit back. The team was thorough, on time, and the flat price meant zero stress. Already booked a recurring plan for my new place."</p>
+      <div class="who"><span class="av" style="background:linear-gradient(135deg,#ffce5c,#d4a015);">AR</span><div><b>Ana R.</b><small>Wynwood · Move-out</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE AREA ===== -->
+<section class="section area-sec" id="area">
+  <div class="wrap area-grid">
+    <div class="reveal">
+      <span class="eyebrow">Service area</span>
+      <h2 class="title">Proudly cleaning Miami &amp; South Florida</h2>
+      <p class="lead">We serve homes and condos across Miami-Dade, Broward, and the surrounding communities. Not sure if we cover you? Pop in your address at booking.</p>
+      <div class="area-pills">
+        <span>Miami</span><span>Miami Beach</span><span>Brickell</span><span>Coral Gables</span>
+        <span>Coconut Grove</span><span>Wynwood</span><span>Doral</span><span>Aventura</span>
+        <span>Kendall</span><span>Hialeah</span><span>Fort Lauderdale</span><span>Hollywood</span>
+        <span>Pembroke Pines</span><span>+ more</span>
+      </div>
+      <button class="btn btn-primary btn-lg" data-book style="margin-top:28px;">Check my address &amp; book</button>
+    </div>
+    <div class="reveal">
+      <div class="map-card">
+        <div class="map">
+          <div class="coast"></div>
+          <div class="ring"></div>
+          <div class="pin" style="left:40%;top:46%;"><span class="dot"></span><small>Miami</small></div>
+          <div class="pin" style="left:60%;top:34%;"><span class="dot"></span><small>Aventura</small></div>
+          <div class="pin" style="left:30%;top:62%;"><span class="dot"></span><small>Kendall</small></div>
+          <div class="pin" style="left:52%;top:24%;"><span class="dot"></span><small>Ft. Lauderdale</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="wrap center reveal" style="margin-bottom:42px;">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="title">Questions, answered</h2>
+  </div>
+  <div class="wrap faq" id="faqList">
+    <div class="q"><button>How does the flat upfront pricing work?<span class="pm">+</span></button><div class="ans"><p>Your price is based on your home size and the type of clean — no hourly meter. The number you see when you book is exactly what you pay. The only time it changes is if you add a service. No hidden fees, ever.</p></div></div>
+    <div class="q"><button>Are your cleaners really background-checked and insured?<span class="pm">+</span></button><div class="ans"><p>Yes. Every FreshNest cleaner passes a national background and identity check before their first job, and all work is covered by $2M liability insurance. We also keep only cleaners with a 4.7★+ rating active on the platform.</p></div></div>
+    <div class="q"><button>Can I get the same cleaner each time?<span class="pm">+</span></button><div class="ans"><p>Absolutely — that's the whole point of a recurring plan. We match you with a dedicated cleaner who learns your home and preferences. If they're ever unavailable, we'll send an equally vetted backup.</p></div></div>
+    <div class="q"><button>What if I'm not happy with the clean?<span class="pm">+</span></button><div class="ans"><p>Our 100% Satisfaction Re-Clean Guarantee has you covered. Tell us within 24 hours and we'll send a cleaner back to make it right — completely free.</p></div></div>
+    <div class="q"><button>Do I need to be home? What about supplies?<span class="pm">+</span></button><div class="ans"><p>No need to be home — many clients leave a key or entry code at booking. Our cleaners bring all professional supplies and equipment. Have a product preference? Just note it when you book.</p></div></div>
+    <div class="q"><button>Can I skip, pause, or cancel my plan?<span class="pm">+</span></button><div class="ans"><p>Anytime, with no penalty. There are no contracts. Skip a visit when you're traveling, pause for the season, or cancel entirely from your account in a couple of taps.</p></div></div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="final reveal">
+      <span class="eyebrow" style="background:rgba(255,255,255,.15);color:#fff;">Ready when you are</span>
+      <h2 style="margin-top:16px;">Your spotless home is<br>60 seconds away</h2>
+      <p>Book a vetted, insured FreshNest cleaner online with flat upfront pricing. Join 2,000+ happy South Florida homes today.</p>
+      <button class="btn btn-warm btn-lg" data-book>Book My Cleaning Now →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13c2-5 6-8 14-9-1 8-4 12-9 14-2.2.9-5 .5-5 .5s-1.2-3-.5-5z" fill="#fff"/></svg></span>FreshNest</a>
+        <p>Modern, recurring residential house cleaning for Miami &amp; South Florida. Booked online in 60 seconds, with vetted, insured pros and flat upfront pricing.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <a href="#services">Standard Clean</a>
+        <a href="#services">Deep Clean</a>
+        <a href="#services">Move-In / Move-Out</a>
+        <a href="#plans">Recurring Plans</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#why">Why FreshNest</a>
+        <a href="#trust">Trust &amp; Safety</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#area">Service Area</a>
+      </div>
+      <div class="foot-col">
+        <h4>Get in touch</h4>
+        <a href="tel:+13055550199">(305) 555-0199</a>
+        <a href="mailto:hello@freshnest.co">hello@freshnest.co</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" data-book>Book Now</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 FreshNest Cleaning Co. · Miami, FL · Licensed &amp; Insured</span>
+      <span>Privacy · Terms · 100% Satisfaction Guarantee</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="Book a cleaning">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13c2-5 6-8 14-9-1 8-4 12-9 14-2.2.9-5 .5-5 .5s-1.2-3-.5-5z" fill="#fff"/></svg></span>Book in 60 sec</span>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="progress">
+      <div class="bar"><i id="progBar"></i></div>
+      <small id="progLabel">Step 1 of 5 · Your home</small>
+    </div>
+    <div class="modal-body">
+      <!-- step 1: size -->
+      <div class="mstep active" data-step="1">
+        <h3>How big is your home?</h3>
+        <p class="sub">We'll calculate your flat price instantly.</p>
+        <div class="counter">
+          <div><b>Bedrooms</b><small>Include studios as 1</small></div>
+          <div class="cbtns"><button data-dec="bed">−</button><span id="mBed">2</span><button data-inc="bed">+</button></div>
+        </div>
+        <div class="counter">
+          <div><b>Bathrooms</b><small>Half-baths count as 1</small></div>
+          <div class="cbtns"><button data-dec="bath">−</button><span id="mBath">2</span><button data-inc="bath">+</button></div>
+        </div>
+      </div>
+      <!-- step 2: service -->
+      <div class="mstep" data-step="2">
+        <h3>What kind of clean?</h3>
+        <p class="sub">Pick the service that fits your home today.</p>
+        <div class="opt-grid">
+          <div class="opt sel" data-opt="type" data-value="standard"><b>Standard Clean</b><small>Regular upkeep — dust, vacuum, mop, sanitize.</small></div>
+          <div class="opt" data-opt="type" data-value="deep"><b>Deep Clean <span class="op">+ popular</span></b><small>Top-to-bottom incl. baseboards, appliances, grout.</small></div>
+          <div class="opt" data-opt="type" data-value="move"><b>Move-In / Move-Out</b><small>Empty-home deep clean, deposit-ready.</small></div>
+        </div>
+      </div>
+      <!-- step 3: frequency -->
+      <div class="mstep" data-step="3">
+        <h3>How often?</h3>
+        <p class="sub">Recurring plans save you money on every visit.</p>
+        <div class="opt-grid two">
+          <div class="opt" data-opt="freq" data-value="once"><b>One-time</b><small>Just this once</small></div>
+          <div class="opt" data-opt="freq" data-value="monthly"><b>Monthly <span class="op">save 10%</span></b><small>Every 4 weeks</small></div>
+          <div class="opt sel" data-opt="freq" data-value="biweekly"><b>Biweekly <span class="op">save 15%</span></b><small>Every 2 weeks · popular</small></div>
+          <div class="opt" data-opt="freq" data-value="weekly"><b>Weekly <span class="op">save 20%</span></b><small>Every week</small></div>
+        </div>
+      </div>
+      <!-- step 4: date -->
+      <div class="mstep" data-step="4">
+        <h3>When should we come?</h3>
+        <p class="sub">Pick your first visit. You can reschedule anytime.</p>
+        <div class="field">
+          <label for="bDate">Preferred date</label>
+          <input type="date" id="bDate" />
+        </div>
+        <div class="field">
+          <label for="bTime">Preferred arrival</label>
+          <input type="text" id="bTime" placeholder="e.g. Morning (8am–12pm)" />
+        </div>
+      </div>
+      <!-- step 5: contact -->
+      <div class="mstep" data-step="5">
+        <h3>Where &amp; who?</h3>
+        <p class="sub">Last step — then you're booked.</p>
+        <div class="summary" id="bSummary"></div>
+        <div class="field"><label for="bName">Full name</label><input type="text" id="bName" placeholder="Jane Doe" /></div>
+        <div class="field"><label for="bEmail">Email</label><input type="email" id="bEmail" placeholder="jane@email.com" /></div>
+        <div class="field"><label for="bAddr">Home address</label><input type="text" id="bAddr" placeholder="123 Ocean Dr, Miami, FL" /></div>
+      </div>
+      <!-- success -->
+      <div class="mstep" data-step="6">
+        <div class="success">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>You're booked! 🎉</h3>
+          <p class="sub" id="successMsg" style="margin:10px auto 0;max-width:380px;"></p>
+        </div>
+      </div>
+
+      <div class="modal-nav" id="modalNav">
+        <button class="btn btn-back" id="btnBack" style="display:none;">Back</button>
+        <button class="btn btn-primary" id="btnNext">Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- pricing engine ---------- */
+  var BASE = { standard: 89, deep: 169, move: 229 }; // base for 1bd/1ba
+  var PER_BED = 18, PER_BATH = 16;
+  var DISCOUNT = { once: 0, monthly: 0.10, biweekly: 0.15, weekly: 0.20 };
+  var FREQ_LABEL = {
+    once: "One-time clean", monthly: "Billed monthly", biweekly: "Billed every 2 weeks", weekly: "Billed weekly"
+  };
+
+  function calcPrice(beds, baths, type, freq){
+    var raw = BASE[type] + (beds - 1) * PER_BED + (baths - 1) * PER_BATH;
+    var net = raw * (1 - DISCOUNT[freq]);
+    return Math.round(net);
+  }
+
+  /* ---------- estimator ---------- */
+  var bedRange = document.getElementById('bedRange');
+  var bathRange = document.getElementById('bathRange');
+  var bedVal = document.getElementById('bedVal');
+  var bathVal = document.getElementById('bathVal');
+  var estPrice = document.getElementById('estPrice');
+  var estNote = document.getElementById('estNote');
+  var saveTag = document.getElementById('saveTag');
+  var typeSeg = document.getElementById('typeSeg');
+  var freqSeg = document.getElementById('freqSeg');
+
+  var est = { beds: 2, baths: 2, type: 'standard', freq: 'biweekly' };
+
+  function renderEstimator(){
+    bedVal.textContent = est.beds;
+    bathVal.textContent = est.baths;
+    var price = calcPrice(est.beds, est.baths, est.type, est.freq);
+    estPrice.innerHTML = '<span class="dol">$</span>' + price;
+    estNote.textContent = FREQ_LABEL[est.freq] + (est.freq === 'once' ? '' : ' · cancel anytime');
+    var disc = DISCOUNT[est.freq];
+    if (disc > 0){
+      saveTag.style.display = 'inline-block';
+      saveTag.textContent = 'You save ' + Math.round(disc*100) + '% vs. one-time';
+    } else {
+      saveTag.style.display = 'none';
+    }
+    // little pulse
+    estPrice.style.color = '#2faa6e';
+    setTimeout(function(){ estPrice.style.color = ''; }, 180);
+  }
+
+  bedRange.addEventListener('input', function(){ est.beds = +this.value; renderEstimator(); });
+  bathRange.addEventListener('input', function(){ est.baths = +this.value; renderEstimator(); });
+
+  typeSeg.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    typeSeg.querySelectorAll('button').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active'); est.type = b.dataset.type; renderEstimator();
+  });
+  freqSeg.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    freqSeg.querySelectorAll('button').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active'); est.freq = b.dataset.freq; renderEstimator();
+  });
+  renderEstimator();
+
+  /* ---------- booking modal ---------- */
+  var modal = document.getElementById('modal');
+  var TOTAL_STEPS = 5;
+  var state = { step: 1, beds: 2, baths: 2, type: 'standard', freq: 'biweekly', date: '', time: '', name: '', email: '', addr: '' };
+
+  var TYPE_LABEL = { standard: 'Standard Clean', deep: 'Deep Clean', move: 'Move-In / Move-Out' };
+  var FREQ_SHORT = { once: 'One-time', monthly: 'Monthly', biweekly: 'Biweekly', weekly: 'Weekly' };
+
+  var progBar = document.getElementById('progBar');
+  var progLabel = document.getElementById('progLabel');
+  var btnBack = document.getElementById('btnBack');
+  var btnNext = document.getElementById('btnNext');
+  var modalNav = document.getElementById('modalNav');
+  var stepLabels = ['Your home','Service','Frequency','Schedule','Your details'];
+
+  function openModal(opts){
+    opts = opts || {};
+    // sync from estimator if requested
+    if (opts.fromEstimator){
+      state.beds = est.beds; state.baths = est.baths; state.type = est.type; state.freq = est.freq;
+    }
+    if (opts.svc) state.type = opts.svc;
+    if (opts.freq) state.freq = opts.freq;
+    state.step = 1;
+    syncModalUI();
+    showStep(1);
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function syncModalUI(){
+    document.getElementById('mBed').textContent = state.beds;
+    document.getElementById('mBath').textContent = state.baths;
+    setSel('type', state.type);
+    setSel('freq', state.freq);
+  }
+  function setSel(group, value){
+    document.querySelectorAll('.opt[data-opt="'+group+'"]').forEach(function(o){
+      o.classList.toggle('sel', o.dataset.value === value);
+    });
+  }
+
+  function showStep(n){
+    state.step = n;
+    document.querySelectorAll('.mstep').forEach(function(s){
+      s.classList.toggle('active', +s.dataset.step === n);
+    });
+    if (n <= TOTAL_STEPS){
+      var pct = (n / TOTAL_STEPS) * 100;
+      progBar.style.width = pct + '%';
+      progLabel.textContent = 'Step ' + n + ' of ' + TOTAL_STEPS + ' · ' + stepLabels[n-1];
+      btnBack.style.display = n === 1 ? 'none' : 'inline-flex';
+      btnNext.textContent = n === TOTAL_STEPS ? 'Confirm booking →' : 'Continue';
+      modalNav.style.display = 'flex';
+      if (n === TOTAL_STEPS) renderSummary();
+    } else {
+      // success
+      progBar.style.width = '100%';
+      progLabel.textContent = 'All done!';
+      modalNav.style.display = 'none';
+    }
+  }
+
+  function renderSummary(){
+    var price = calcPrice(state.beds, state.baths, state.type, state.freq);
+    var s = document.getElementById('bSummary');
+    s.innerHTML =
+      row('Home', state.beds + ' bd · ' + state.baths + ' ba') +
+      row('Service', TYPE_LABEL[state.type]) +
+      row('Frequency', FREQ_SHORT[state.freq]) +
+      row('First visit', state.date ? fmtDate(state.date) : 'To be scheduled') +
+      '<div class="row total"><span>Flat price / visit</span><span>$' + price + '</span></div>';
+  }
+  function row(k,v){ return '<div class="row"><span>'+k+'</span><span><strong>'+v+'</strong></span></div>'; }
+  function fmtDate(d){
+    try { return new Date(d + 'T00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+    catch(e){ return d; }
+  }
+
+  /* counters */
+  document.querySelectorAll('[data-inc],[data-dec]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var inc = this.dataset.inc, dec = this.dataset.dec;
+      if (inc){ var maxV = inc==='bed'?6:5; state[inc+'s'] = Math.min(maxV, state[inc+'s']+1); }
+      if (dec){ var key = dec; state[key+'s'] = Math.max(1, state[key+'s']-1); }
+      document.getElementById('mBed').textContent = state.beds;
+      document.getElementById('mBath').textContent = state.baths;
+    });
+  });
+
+  /* option cards */
+  document.querySelectorAll('.opt').forEach(function(o){
+    o.addEventListener('click', function(){
+      var g = this.dataset.opt, v = this.dataset.value;
+      state[g] = v; setSel(g, v);
+    });
+  });
+
+  /* nav */
+  btnNext.addEventListener('click', function(){
+    if (state.step === 4){
+      var d = document.getElementById('bDate').value;
+      var t = document.getElementById('bTime').value;
+      state.date = d; state.time = t;
+    }
+    if (state.step === TOTAL_STEPS){
+      // validate contact
+      var name = document.getElementById('bName').value.trim();
+      var email = document.getElementById('bEmail').value.trim();
+      var addr = document.getElementById('bAddr').value.trim();
+      if (!name || !email || !addr){
+        alert('Please fill in your name, email, and address so we can confirm your booking.');
+        return;
+      }
+      state.name = name; state.email = email; state.addr = addr;
+      var price = calcPrice(state.beds, state.baths, state.type, state.freq);
+      document.getElementById('successMsg').innerHTML =
+        'Thanks, ' + escapeHtml(name.split(' ')[0]) + '! Your <strong>' + TYPE_LABEL[state.type] + '</strong> (' +
+        FREQ_SHORT[state.freq] + ') is reserved at <strong>$' + price + '/visit</strong>. ' +
+        'A confirmation is on its way to ' + escapeHtml(email) + '. Your vetted FreshNest pro will be in touch shortly.';
+      showStep(6);
+      return;
+    }
+    showStep(state.step + 1);
+  });
+  btnBack.addEventListener('click', function(){ if (state.step > 1) showStep(state.step - 1); });
+
+  function escapeHtml(str){ return str.replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* open triggers */
+  document.querySelectorAll('[data-book]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      closeDrawer();
+      openModal({ fromEstimator: el.hasAttribute('data-from-estimator'), svc: el.dataset.svc, freq: el.dataset.freq });
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+
+  // min date = today
+  var bDate = document.getElementById('bDate');
+  if (bDate){ bDate.min = new Date().toISOString().split('T')[0]; }
+
+  /* ---------- header scroll ---------- */
+  var hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', function(){
+    hdr.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  /* ---------- mobile drawer ---------- */
+  var drawer = document.getElementById('drawer');
+  function closeDrawer(){ drawer.classList.remove('open'); }
+  document.getElementById('menuBtn').addEventListener('click', function(){ drawer.classList.add('open'); });
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a.lnk').forEach(function(a){ a.addEventListener('click', closeDrawer); });
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('#faqList .q').forEach(function(q){
+    q.querySelector('button').addEventListener('click', function(){
+      var open = q.classList.contains('open');
+      document.querySelectorAll('#faqList .q').forEach(function(o){ o.classList.remove('open'); o.querySelector('.ans').style.maxHeight = null; });
+      if (!open){ q.classList.add('open'); var ans = q.querySelector('.ans'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+    });
+  });
+
+  /* ---------- scroll reveal ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
