@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Miami Startup Studio — 6 Launch-Ready Concepts</title>
+<meta name="description" content="Six bootstrap-friendly Miami / South Florida startup concepts, each with a complete landing page. Built from deep market research." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-soft: #121829;
+    --card: #161d31;
+    --line: #232c45;
+    --text: #eef2ff;
+    --muted: #9aa6c4;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #00ff95;
+    --radius: 18px;
+    --maxw: 1180px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(0,212,255,.08), transparent 60%),
+                radial-gradient(1000px 500px at 0% 10%, rgba(255,107,53,.07), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Sora', sans-serif; line-height: 1.15; letter-spacing: -0.02em; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(10,14,26,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Sora'; font-weight: 800; font-size: 1.05rem; }
+  .brand .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+  .nav-cta { font-size: .9rem; color: var(--muted); }
+  .nav-cta b { color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 86px 0 56px; text-align: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .82rem; font-weight: 600; color: var(--accent);
+    background: rgba(0,212,255,.1); border: 1px solid rgba(0,212,255,.25);
+    padding: 7px 15px; border-radius: 999px; margin-bottom: 26px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; max-width: 14ch; margin: 0 auto 22px; }
+  .hero h1 .grad {
+    background: linear-gradient(100deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p { color: var(--muted); font-size: 1.12rem; max-width: 60ch; margin: 0 auto; }
+  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 44px; }
+  .stat { text-align: center; }
+  .stat .n { font-family: 'Sora'; font-weight: 800; font-size: 2rem; color: var(--text); }
+  .stat .l { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Grid */
+  .section-title { text-align: center; margin: 70px 0 8px; font-size: clamp(1.6rem,3.5vw,2.3rem); }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 44px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 26px; }
+
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, var(--card), var(--bg-soft));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s;
+  }
+  .card:hover { transform: translateY(-8px); border-color: var(--c, var(--accent)); box-shadow: 0 24px 60px -22px var(--cg, rgba(0,212,255,.4)); }
+  .card-banner { height: 150px; position: relative; overflow: hidden; }
+  .card-banner::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(120px 80px at 75% 30%, rgba(255,255,255,.18), transparent 60%);
+  }
+  .badge-tier {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.25);
+    padding: 5px 11px; border-radius: 999px; backdrop-filter: blur(6px);
+  }
+  .card-emoji { position: absolute; right: 18px; bottom: -8px; font-size: 3.6rem; z-index: 2; filter: drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
+  .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .card-body h3 { font-size: 1.45rem; font-weight: 700; margin-bottom: 4px; }
+  .card-niche { font-size: .82rem; color: var(--c, var(--accent)); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+  .card-body p { color: var(--muted); font-size: .95rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 20px; }
+  .tag { font-size: .76rem; color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid var(--line); padding: 4px 10px; border-radius: 8px; }
+  .card-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 600; font-size: .95rem; padding: 13px 18px; border-radius: 12px;
+    background: var(--c, var(--accent)); color: #08111e; transition: gap .25s, filter .25s;
+  }
+  .card-link:hover { gap: 13px; filter: brightness(1.08); }
+  .card-link .arrow { transition: transform .25s; }
+  .card:hover .card-link .arrow { transform: translateX(3px); }
+
+  /* Footer */
+  footer { margin-top: 86px; border-top: 1px solid var(--line); padding: 40px 0 60px; text-align: center; color: var(--muted); font-size: .9rem; }
+  footer b { color: var(--text); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (max-width: 640px) { .hero { padding: 56px 0 36px; } .stats { gap: 26px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span> Miami Startup Studio</div>
+    <div class="nav-cta">6 launch-ready concepts · <b>bootstrap-friendly</b></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">● Built from deep market research · Miami / South FL</span>
+    <h1>Six startups, <span class="grad">ready to launch</span>.</h1>
+    <p>Each concept was selected from multi-source research on Florida's fastest-growing, bootstrap-friendly niches — and shipped with a complete, production-ready landing page.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">6</div><div class="l">Concepts</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Mobile-first</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Dependencies</div></div>
+      <div class="stat"><div class="n">$0</div><div class="l">Aisle rent</div></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Mobile services — research top-3</h2>
+  <p class="section-sub">Lowest entry barrier × recurring revenue × an online-booking edge (70%+ of FL competitors are phone-only).</p>
+  <div class="grid">
+
+    <article class="card reveal" style="--c:#00d4ff;--cg:rgba(0,212,255,.4)">
+      <div class="card-banner" style="background:linear-gradient(135deg,#0b2a3a,#06121f)"><span class="badge-tier">Top niche</span><span class="card-emoji">🚗</span></div>
+      <div class="card-body">
+        <h3>ShineRoute</h3>
+        <div class="card-niche">Mobile Auto &amp; Boat Detailing</div>
+        <p>We come to your home or marina. Book in 60 seconds, with monthly Detail Plans for recurring revenue — in a niche growing ~19%/yr.</p>
+        <div class="tags"><span class="tag">Auto/boat tabs</span><span class="tag">Detail Plans</span><span class="tag">Booking modal</span></div>
+        <a class="card-link" href="shineroute-detailing-landing.html">View landing <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="card reveal" style="--c:#00ff95;--cg:rgba(0,255,149,.35)">
+      <div class="card-banner" style="background:linear-gradient(135deg,#0a3a30,#06201a)"><span class="badge-tier">Top niche</span><span class="card-emoji">💦</span></div>
+      <div class="card-body">
+        <h3>BlastClean</h3>
+        <div class="card-niche">Pressure &amp; Soft Washing</div>
+        <p>Driveways, house exteriors, roofs and pavers. Transparent $/sq-ft instant quotes and quarterly curb-appeal plans for homeowners &amp; HOAs.</p>
+        <div class="tags"><span class="tag">Before/after slider</span><span class="tag">$/sqft quote</span><span class="tag">Quarterly plans</span></div>
+        <a class="card-link" href="blastclean-pressurewash-landing.html">View landing <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="card reveal" style="--c:#7ee787;--cg:rgba(126,231,135,.32)">
+      <div class="card-banner" style="background:linear-gradient(135deg,#16351f,#0a1f12)"><span class="badge-tier">Top niche</span><span class="card-emoji">🧽</span></div>
+      <div class="card-body">
+        <h3>FreshNest</h3>
+        <div class="card-niche">Recurring House Cleaning</div>
+        <p>A cleaner home, booked in 60 seconds. Flat upfront pricing, vetted &amp; insured cleaners, and weekly/biweekly/monthly plans that compound LTV.</p>
+        <div class="tags"><span class="tag">Live price estimator</span><span class="tag">Recurring plans</span><span class="tag">Vetted cleaners</span></div>
+        <a class="card-link" href="freshnest-cleaning-landing.html">View landing <span class="arrow">→</span></a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title">Earlier concepts</h2>
+  <p class="section-sub">From the first Miami niche research round — services &amp; consumer plays.</p>
+  <div class="grid">
+
+    <article class="card reveal" style="--c:#ff6b35;--cg:rgba(255,107,53,.35)">
+      <div class="card-banner" style="background:linear-gradient(135deg,#3a1d0e,#1f0f06)"><span class="badge-tier">Home services</span><span class="card-emoji">🛠️</span></div>
+      <div class="card-body">
+        <h3>MiamiCare Pro</h3>
+        <div class="card-niche">Mobile Home Services</div>
+        <p>HVAC, pools, hurricane prep and cleaning for Miami-Dade homes — a same-day booking platform with dark/light mode.</p>
+        <div class="tags"><span class="tag">Dark mode</span><span class="tag">Booking modal</span><span class="tag">Care Plans</span></div>
+        <a class="card-link" href="miamicare-pro-landing.html">View landing <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="card reveal" style="--c:#e6a5c9;--cg:rgba(230,165,201,.3)">
+      <div class="card-banner" style="background:linear-gradient(135deg,#3a1730,#200d1c)"><span class="badge-tier">Wellness</span><span class="card-emoji">💆</span></div>
+      <div class="card-body">
+        <h3>GlowMobile</h3>
+        <div class="card-niche">Mobile Esthetics &amp; Wellness</div>
+        <p>IV drips, injectables, facials and lashes delivered to affluent Brickell &amp; Coral Gables homes — a luxury mobile med-spa.</p>
+        <div class="tags"><span class="tag">Before/after carousel</span><span class="tag">Pricing tiers</span><span class="tag">Social feed</span></div>
+        <a class="card-link" href="glowmobile-landing.html">View landing <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="card reveal" style="--c:#8fd3a6;--cg:rgba(143,211,166,.3)">
+      <div class="card-banner" style="background:linear-gradient(135deg,#1d3327,#0f1f17)"><span class="badge-tier">Senior care</span><span class="card-emoji">🤝</span></div>
+      <div class="card-body">
+        <h3>CareCompanion</h3>
+        <div class="card-niche">Senior Companion Care</div>
+        <p>Non-medical companion care, check-ins, errands and activities for 65+ in Miami — peace of mind for families, on a recurring model.</p>
+        <div class="tags"><span class="tag">Pricing slider</span><span class="tag">Caregiver vetting</span><span class="tag">Family stories</span></div>
+        <a class="card-link" href="carecompanion-landing.html">View landing <span class="arrow">→</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Miami Startup Studio</b> — 6 bootstrap-friendly concepts for Miami / South Florida.</p>
+    <p style="margin-top:8px">Each landing is a single self-contained HTML file · mobile-first · zero dependencies.</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
